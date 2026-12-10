@@ -450,7 +450,7 @@ See [LICENSE](LICENSE) for details.
 
 <div align="center">
 
-**Made with ❤️ for the Linux gaming community**
+**Made with ❤️ for Linux users**
 
 [Star this repo](https://github.com/theseifdev/exe2app) if you find it useful! ⭐
 
