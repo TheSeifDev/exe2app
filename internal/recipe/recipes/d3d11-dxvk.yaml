@@ -1,0 +1,19 @@
+name: d3d11-dxvk
+description: DirectX 11 / DXGI - DXVK translation layer
+priority: 60
+match:
+  exe_names: []
+  dlls:
+    - d3d11.dll
+    - dxgi.dll
+  requires_dotnet: false
+  arch: ""
+actions:
+  wine_arch: ""
+  winetricks:
+    - dxvk
+  dll_overrides:
+    d3d11: native,builtin
+    dxgi: native,builtin
+  env: {}
+  post_install_args: []

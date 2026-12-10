@@ -1,0 +1,18 @@
+name: vcrun2022
+description: Microsoft Visual C++ 2015-2022 Redistributable runtime
+priority: 50
+match:
+  exe_names: []
+  dlls:
+    - vcruntime140.dll
+    - vcruntime140_1.dll
+    - msvcp140.dll
+  requires_dotnet: false
+  arch: ""
+actions:
+  wine_arch: ""
+  winetricks:
+    - vcrun2022
+  dll_overrides: {}
+  env: {}
+  post_install_args: []

@@ -1,0 +1,16 @@
+name: dotnet
+description: Microsoft .NET Framework runtime
+priority: 40
+match:
+  exe_names: []
+  dlls:
+    - mscoree.dll
+  requires_dotnet: true
+  arch: ""
+actions:
+  wine_arch: ""
+  winetricks:
+    - dotnet48
+  dll_overrides: {}
+  env: {}
+  post_install_args: []
