@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🍷 exe2app
+# exe2app
 
-### Run Windows apps on Linux — one command, zero config
+### Run Windows Applications on Linux — One Command, Zero Configuration
 
 **Inspect Windows executables, resolve dependencies automatically, and create native Linux launchers with isolated Wine prefixes.**
 
@@ -15,137 +15,132 @@
 [![GitHub Discussions](https://img.shields.io/github/discussions/theseifdev/exe2app)](https://github.com/theseifdev/exe2app/discussions)
 [![Downloads](https://img.shields.io/github/downloads/theseifdev/exe2app/total)](https://github.com/theseifdev/exe2app/releases)
 
-[🚀 Installation](#-installation) • [📖 Usage](#-usage) • [🎨 Recipes](#-creating-custom-recipes) • [🤝 Contributing](#-contributing) • [💬 Discussions](https://github.com/theseifdev/exe2app/discussions) • [🐛 Issues](https://github.com/theseifdev/exe2app/issues)
+[Installation](#installation) · [Usage](#usage) · [Recipes](#creating-custom-recipes) · [Contributing](#contributing) · [Discussions](https://github.com/theseifdev/exe2app/discussions) · [Issues](https://github.com/theseifdev/exe2app/issues)
 
 </div>
 
 ---
 
-## ✨ Why exe2app?
+## Overview
 
-**The problem:** Running Windows apps on Linux means wrestling with Wine prefixes, DLL overrides, winetricks verbs, and .desktop entries. Every app is different. Every setup is manual.
+Running Windows applications on Linux traditionally requires manual configuration of Wine prefixes, DLL overrides, winetricks verbs, and desktop entries. Each application presents unique challenges, making the process time-consuming and error-prone.
 
-**The solution:** `exe2app` inspects your `.exe`, detects what it needs (Visual C++ runtimes, .NET, DirectX, etc.), provisions an isolated Wine prefix, and generates a native Linux launcher — **all in one command**.
+**exe2app** automates this entire workflow. The tool inspects Windows executables, detects required dependencies (Visual C++ runtimes, .NET Framework, DirectX, etc.), provisions isolated Wine prefixes, and generates native Linux launchers—all through a single command.
 
 ```bash
-# That's it. Really.
 exe2app convert MyApp.exe
 ```
 
-### 🎯 Features
+### Core Features
 
-- **🔍 Zero-config inspection** — Automatically detects architecture, subsystem, imported DLLs, and .NET assemblies
-- **📦 Smart dependency resolution** — 3 built-in recipes for common runtimes (Visual C++, .NET, DirectX/DXVK)
-- **🎨 Native integration** — Generates `.desktop` entries and launcher scripts that feel native
-- **📱 Portable packaging** — Optional AppImage creation for distribution
-- **🔧 Extensible recipes** — Add support for any app with a simple YAML file (no coding required)
-- **🛡️ Isolated prefixes** — Each app gets its own Wine prefix — no pollution, no conflicts
-- **⚡ Dry-run mode** — See what will happen before making changes
-- **🎮 Smart installer detection** — Automatically finds installed applications
-- **🖥️ Hardware-aware** — Detects Vulkan support and optimizes DXVK usage
-- **⚡ Quick-run command** — Launch installed apps by name
+- **Automated Inspection** — Detects architecture, subsystem, imported DLLs, and .NET assemblies without manual configuration
+- **Intelligent Dependency Resolution** — Three built-in recipes for common runtimes (Visual C++, .NET, DirectX/DXVK)
+- **Native Desktop Integration** — Generates `.desktop` entries and launcher scripts that integrate seamlessly with Linux environments
+- **Portable Packaging** — Optional AppImage creation for distribution
+- **Extensible Recipe System** — Add support for any application using simple YAML configuration files
+- **Isolated Prefixes** — Each application receives its own Wine prefix, preventing conflicts and system pollution
+- **Dry-Run Mode** — Preview all operations before execution
+- **Smart Installer Detection** — Automatically identifies and launches installed applications
+- **Hardware-Aware Optimization** — Detects Vulkan support and optimizes DXVK usage accordingly
+- **Quick-Run Command** — Launch installed applications by name
 
-### 📊 Comparison
+### Comparison
 
 | Feature | exe2app | Manual Wine | Lutris | Bottles | PlayOnLinux |
 |---------|---------|-------------|--------|---------|-------------|
-| One-command install | ✅ | ❌ | ⚠️ | ⚠️ | ⚠️ |
-| Zero config | ✅ | ❌ | ❌ | ⚠️ | ❌ |
-| Isolated prefixes | ✅ | ⚠️ | ✅ | ✅ | ✅ |
-| Auto dependency detection | ✅ | ❌ | ⚠️ | ⚠️ | ⚠️ |
-| Native .desktop integration | ✅ | ❌ | ⚠️ | ✅ | ✅ |
-| AppImage packaging | ✅ | ❌ | ❌ | ❌ | ❌ |
-| Extensible recipes | ✅ | ❌ | ⚠️ | ❌ | ❌ |
-| Hardware optimization | ✅ | ❌ | ⚠️ | ⚠️ | ❌ |
-| CLI-first | ✅ | ✅ | ❌ | ❌ | ❌ |
-| Lightweight | ✅ | ✅ | ❌ | ❌ | ❌ |
+| One-command install | Full | None | Partial | Partial | Partial |
+| Zero configuration | Full | None | None | Partial | None |
+| Isolated prefixes | Full | Partial | Full | Full | Full |
+| Auto dependency detection | Full | None | Partial | Partial | Partial |
+| Native .desktop integration | Full | None | Partial | Full | Full |
+| AppImage packaging | Full | None | None | None | None |
+| Extensible recipes | Full | None | Partial | None | None |
+| Hardware optimization | Full | None | Partial | Partial | None |
+| CLI-first design | Full | Full | None | None | None |
+| Lightweight footprint | Full | Full | None | None | None |
 
-✅ = Full support | ⚠️ = Partial/Manual | ❌ = Not supported
+**Legend:** Full = Complete support | Partial = Manual intervention required | None = Not supported
 
-### 🎯 Use Cases
+### Use Cases
 
-**Perfect for:**
-- 🎮 Running Windows games on Linux
-- 💼 Using Windows-only productivity software
-- 🎨 Accessing Windows design tools (Photoshop, etc.)
-- 📱 Running mobile development tools
-- 🏢 Enterprise applications that only run on Windows
-- 🎓 Educational software that's Windows-only
+**Ideal Applications:**
+- Windows games running on Linux
+- Windows-exclusive productivity software
+- Design and creative tools (Photoshop, etc.)
+- Mobile development environments
+- Enterprise applications with Windows-only requirements
+- Educational software limited to Windows platforms
 
-**Not designed for:**
-- ❌ Running Windows kernel-mode drivers
-- ❌ Anti-cheat protected games (use Proton instead)
-- ❌ Replacing native Linux alternatives when available
+**Not Designed For:**
+- Windows kernel-mode drivers
+- Anti-cheat protected games (use Proton instead)
+- Scenarios where native Linux alternatives exist
 
-### 📈 By the Numbers
+### Project Metrics
 
 <div align="center">
 
 | Metric | Value |
 |--------|-------|
-| ⭐ GitHub Stars | Growing! |
-| 📦 Downloads | [![Downloads](https://img.shields.io/github/downloads/theseifdev/exe2app/total)](https://github.com/theseifdev/exe2app/releases) |
-| 🧪 Tests | 70+ |
-| 📝 Built-in Recipes | 3 |
-| 🏗️ Architecture Support | amd64, arm64 |
-| 📖 Documentation Pages | 7 |
-| 🐛 Issues Resolved | [![Issues](https://img.shields.io/github/issues-closed/theseifdev/exe2app)](https://github.com/theseifdev/exe2app/issues?q=is%3Aissue+is%3Aclosed) |
-| 💬 Discussions | [Active](https://github.com/theseifdev/exe2app/discussions) |
+| GitHub Stars | Growing |
+| Downloads | [![Downloads](https://img.shields.io/github/downloads/theseifdev/exe2app/total)](https://github.com/theseifdev/exe2app/releases) |
+| Test Coverage | 70+ tests |
+| Built-in Recipes | 3 |
+| Architecture Support | amd64, arm64 |
+| Documentation Pages | 7 |
+| Issues Resolved | [![Issues](https://img.shields.io/github/issues-closed/theseifdev/exe2app)](https://github.com/theseifdev/exe2app/issues?q=is%3Aissue+is%3Aclosed) |
+| Community Discussions | [Active](https://github.com/theseifdev/exe2app/discussions) |
 
 </div>
 
-## 📺 Demo
-
-<!-- TODO: Add terminal demo GIF here -->
-<!-- ![exe2app demo](https://github.com/theseifdev/exe2app/assets/demo.gif) -->
+## Demonstration
 
 ```
 $ exe2app convert GameSetup.exe --name "Epic Game"
 
-🔍 Step 1: Inspecting PE file
+Step 1: Inspecting PE file
    Architecture: amd64
    Subsystem: GUI
    Imported DLLs: 12
    .NET: detected
 
-📦 Step 2: Resolving recipes
+Step 2: Resolving recipes
    Matched recipes: dotnet, d3d11-dxvk
    Winetricks verbs: dotnet48, dxvk
 
-🔧 Step 3: Checking host tools
-   ✓ Wine found: /usr/bin/wine
-   ✓ Winetricks found: /usr/bin/winetricks
+Step 3: Checking host tools
+   [OK] Wine found: /usr/bin/wine
+   [OK] Winetricks found: /usr/bin/winetricks
 
-🍷 Step 4: Provisioning Wine prefix
+Step 4: Provisioning Wine prefix
    Prefix: ~/.local/share/exe2app/prefixes/epic-game
-   ✓ Prefix initialized
+   [OK] Prefix initialized
    Running winetricks: dotnet48, dxvk
-   ✓ Winetricks verbs applied
+   [OK] Winetricks verbs applied
 
-🎨 Step 5: Extracting icon
-   ✓ Icon: ~/.local/share/exe2app/prefixes/epic-game/icons/epic-game.png (extracted)
+Step 5: Extracting icon
+   [OK] Icon: ~/.local/share/exe2app/prefixes/epic-game/icons/epic-game.png (extracted)
 
-🖥️  Step 6: Generating launcher & .desktop entry
-   ✓ Launcher: ~/.local/bin/epic-game
-   ✓ Desktop: ~/.local/share/applications/exe2app-epic-game.desktop
+Step 6: Generating launcher & .desktop entry
+   [OK] Launcher: ~/.local/bin/epic-game
+   [OK] Desktop: ~/.local/share/applications/exe2app-epic-game.desktop
 
-✅ Done!
-   Epic Game is ready to launch.
+Complete: Epic Game is ready to launch.
 ```
 
-## 🚀 Installation
+## Installation
 
-### One-Line Install (Recommended)
+### Automated Installation (Recommended)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/TheSeifDev/exe2app/main/install.sh | sudo bash
 ```
 
-This script automatically:
-- Detects your architecture (amd64/arm64)
+The installation script performs the following operations:
+- Detects system architecture (amd64/arm64)
 - Downloads the latest release
-- Installs Wine, winetricks, and icoutils if missing
-- Sets up exe2app in `/usr/local/bin`
+- Installs Wine, winetricks, and icoutils if not present
+- Configures exe2app in `/usr/local/bin`
 
 ### Alternative Installation Methods
 
@@ -199,14 +194,14 @@ sudo mv exe2app /usr/local/bin/
 **Required:**
 - Wine (`sudo apt install wine`)
 
-**Optional (auto-detected, with install hints if missing):**
-- winetricks — for runtime installation (`sudo apt install winetricks`)
-- icoutils — for icon extraction (`sudo apt install icoutils`)
-- appimagetool — for AppImage creation ([download here](https://github.com/AppImage/appimagetool/releases))
+**Optional (auto-detected with installation guidance):**
+- winetricks — Runtime installation (`sudo apt install winetricks`)
+- icoutils — Icon extraction (`sudo apt install icoutils`)
+- appimagetool — AppImage creation ([download](https://github.com/AppImage/appimagetool/releases))
 
-## 📖 Usage
+## Usage
 
-### Inspect a Windows Executable
+### Inspect Windows Executables
 
 ```bash
 # Human-readable output
@@ -216,7 +211,7 @@ exe2app inspect MyApp.exe
 exe2app inspect MyApp.exe --json
 ```
 
-**Output:**
+**Sample Output:**
 ```
 PE Inspection Report
 
@@ -236,50 +231,50 @@ Matched Recipes: 1
 ### Convert to Native Linux Launcher
 
 ```bash
-# Basic conversion (auto-detects name from .exe)
+# Basic conversion (auto-detects name from executable)
 exe2app convert MyApp.exe
 
-# Custom app name
+# Custom application name
 exe2app convert MyApp.exe --name "My Application"
 
-# Dry-run (see what will happen without making changes)
+# Dry-run mode (preview operations without execution)
 exe2app convert MyApp.exe --dry-run
 
-# Verbose output (show underlying commands)
+# Verbose output (display underlying commands)
 exe2app convert MyApp.exe --verbose
 ```
 
-### Install Windows Applications (Smart Installer Handling)
+### Install Windows Applications
 
-The `install` command intelligently handles Windows installers:
+The `install` command provides intelligent installer handling:
 
 ```bash
-# Install an application (handles installers automatically)
+# Install application (automatic installer detection)
 exe2app install Setup.exe
 
-# Custom app name
+# Custom application name
 exe2app install Setup.exe --name "My Application"
 
 # Verbose output
 exe2app install Setup.exe --verbose
 ```
 
-**What happens:**
-1. Checks system capabilities (Vulkan support for DXVK)
-2. Inspects the .exe and resolves dependencies
-3. Smart DXVK handling: uses DXVK if Vulkan available, falls back to WineD3D otherwise
+**Installation Process:**
+1. Evaluates system capabilities (Vulkan support for DXVK)
+2. Inspects executable and resolves dependencies
+3. Applies smart DXVK handling (uses DXVK if Vulkan available, falls back to WineD3D otherwise)
 4. Creates isolated Wine prefix and installs dependencies
-5. Snapshots existing files before running installer
-6. Runs the installer (you complete the installation in the Wine window)
-7. Automatically detects newly installed executables
-8. Creates launcher pointing to the installed app (not the installer)
+5. Snapshots existing files before installer execution
+6. Runs installer (user completes installation in Wine window)
+7. Detects newly installed executables automatically
+8. Creates launcher targeting the installed application
 
-**Example workflow:**
+**Example Workflow:**
 ```bash
 $ exe2app install CapCutSetup.exe --name "CapCut"
 
 Step 1: Checking system capabilities
-   ✓ Vulkan detected (1.3.0)
+   [OK] Vulkan detected (1.3.0)
 
 Step 2: Inspecting PE file
    Architecture: amd64
@@ -289,66 +284,66 @@ Step 3: Resolving recipes
    Matched recipes: vcrun2022, d3d11-dxvk
 
 Step 4: Checking host tools
-   ✓ Wine found: /usr/bin/wine
-   ✓ Winetricks found: /usr/bin/winetricks
+   [OK] Wine found: /usr/bin/wine
+   [OK] Winetricks found: /usr/bin/winetricks
 
 Step 5: Provisioning Wine prefix
    Prefix: ~/.local/share/exe2app/prefixes/capcut
-   ✓ Prefix initialized
+   [OK] Prefix initialized
 
 Step 6: Snapshotting existing binaries
    Found 0 existing executables
 
 Step 7: Installing dependencies
    Running winetricks: vcrun2022, dxvk
-   ✓ Dependencies installed
+   [OK] Dependencies installed
 
 Step 8: Running application
    Launching installer/application...
-   Complete the installation in the Wine window that appears.
+   Complete the installation in the Wine window.
 
 Step 9: Discovering installed binaries
    Found 15 newly installed executables
    Primary executable: ~/.local/share/exe2app/prefixes/capcut/drive_c/Program Files/CapCut/CapCut.exe
 
 Step 10: Extracting icon
-   ✓ Icon: ~/.local/share/exe2app/prefixes/capcut/icons/capcut.png (extracted)
+   [OK] Icon: ~/.local/share/exe2app/prefixes/capcut/icons/capcut.png (extracted)
 
 Step 11: Generating launcher
-   ✓ Launcher: ~/.local/bin/capcut
-   ✓ Desktop: ~/.local/share/applications/exe2app-capcut.desktop
+   [OK] Launcher: ~/.local/bin/capcut
+   [OK] Desktop: ~/.local/share/applications/exe2app-capcut.desktop
 
-Installation complete!
+Installation complete.
 CapCut is ready to launch.
-Run 'capcut' to start the application.
+Execute 'capcut' to start the application.
 ```
 
 ### Quick-Run Applications
 
 ```bash
-# Run a .exe directly
+# Execute .exe directly
 exe2app run /path/to/app.exe
 
-# Launch an installed app by name
+# Launch installed application by name
 exe2app run CapCut
 
-# Quick-launch games or apps
+# Quick-launch applications
 exe2app run mygame
 ```
 
-The `run` command:
-- Runs `.exe` files directly if given a path
-- Finds and launches installed apps by name
+The `run` command functionality:
+- Executes `.exe` files directly when provided with a path
+- Locates and launches installed applications by name
 - Searches `Program Files` for matching executables
-- Provides helpful suggestions if app not found
+- Provides guidance when applications are not found
 
 ### Create Portable AppImage
 
 ```bash
-# Package everything into a standalone AppImage
+# Package into standalone AppImage
 exe2app convert MyApp.exe --appimage --output ./dist
 
-# Result: ./dist/MyApp-x86_64.AppImage
+# Output: ./dist/MyApp-x86_64.AppImage
 ```
 
 ### Advanced Options
@@ -382,11 +377,11 @@ Available Recipes
     DirectX 11 / DXGI - DXVK translation layer
 ```
 
-## 🎨 Creating Custom Recipes
+## Creating Custom Recipes
 
-**Add support for any Windows app in under 5 minutes — no coding required!**
+Add support for any Windows application in minutes without coding.
 
-Create a YAML file in `~/.config/exe2app/recipes/` (or contribute it to the project!):
+Create a YAML file in `~/.config/exe2app/recipes/`:
 
 ```yaml
 # ~/.config/exe2app/recipes/mygame.yaml
@@ -417,24 +412,24 @@ actions:
 
 ### Recipe Schema
 
-**Match conditions** (any match triggers the recipe):
+**Match Conditions** (any match triggers the recipe):
 - `exe_names` — Glob patterns for executable names (case-insensitive)
 - `dlls` — Imported DLL names (case-insensitive)
-- `requires_dotnet` — Boolean: only match .NET assemblies
+- `requires_dotnet` — Boolean: match only .NET assemblies
 - `arch` — Architecture filter: `"win32"`, `"amd64"`, or `""` for any
 
 **Actions** (applied when recipe matches):
 - `wine_arch` — Force Wine architecture: `"win32"`, `"win64"`, or `""` for auto
-- `winetricks` — List of winetricks verbs to run
+- `winetricks` — List of winetricks verbs to execute
 - `dll_overrides` — Wine DLL override settings
 - `env` — Environment variables for the launcher
 - `post_install_args` — Arguments for setup mode
 
-**Priority:** Lower numbers run first (default: 50)
+**Priority:** Lower numbers execute first (default: 50)
 
-📚 **See [CONTRIBUTING.md](CONTRIBUTING.md) for the complete recipe guide!**
+Refer to [CONTRIBUTING.md](CONTRIBUTING.md) for the complete recipe guide.
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 exe2app/
@@ -450,21 +445,21 @@ exe2app/
 └── .github/workflows/    # CI/CD (GitHub Actions)
 ```
 
-**Key design decisions:**
-- **Modular packages** — Each component is independently testable
-- **Mock-friendly** — `CommandRunner` interface enables testing without Wine
-- **Embedded recipes** — Built-in recipes via `//go:embed`, user recipes override
-- **Graceful degradation** — Missing tools produce actionable errors, not crashes
+**Design Principles:**
+- **Modular Packages** — Each component is independently testable
+- **Mock-Friendly** — `CommandRunner` interface enables testing without Wine
+- **Embedded Recipes** — Built-in recipes via `//go:embed`, user recipes override
+- **Graceful Degradation** — Missing tools produce actionable errors, not crashes
 
-## 🤝 Contributing
+## Contributing
 
-**We love contributions!** Whether it's:
-- 📝 Adding a new recipe (5 minutes, no coding!)
-- 🐛 Fixing a bug
-- ✨ Adding a feature
-- 📖 Improving documentation
+Contributions are welcome in all forms:
+- Adding new recipes (5 minutes, no coding required)
+- Fixing bugs
+- Implementing features
+- Improving documentation
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
 
 ### Development Setup
 
@@ -483,9 +478,9 @@ go build -o exe2app ./cmd/exe2app
 ./exe2app convert test.exe --verbose
 ```
 
-### 🌟 Contributors
+### Contributors
 
-Thanks to all our amazing contributors!
+Thanks to all contributors who have helped shape this project.
 
 <a href="https://github.com/theseifdev/exe2app/graphs/contributors">
   <img src="https://contrib.rocks/image/github/theseifdev/exe2app" alt="Contributors" />
@@ -493,61 +488,59 @@ Thanks to all our amazing contributors!
 
 [Made with contrib.rocks](https://contrib.rocks)
 
-## 💖 Support the Project
+## Support the Project
 
-If you find exe2app useful, consider supporting its development:
+If exe2app proves useful, consider supporting its development:
 
-- ⭐ **Star the repository** — It helps others discover the project
-- 🐛 **Report bugs** — Help us improve by [reporting issues](https://github.com/theseifdev/exe2app/issues)
-- 💡 **Suggest features** — Share your ideas in [Discussions](https://github.com/theseifdev/exe2app/discussions)
-- 📝 **Contribute recipes** — Add support for your favorite Windows apps
-- 💰 **Sponsor the project** — Support development on [GitHub Sponsors](https://github.com/sponsors/TheSeifDev)
-- 📢 **Spread the word** — Tell your friends and colleagues about exe2app
+- **Star the repository** — Helps others discover the project
+- **Report bugs** — Improves quality through [issue reports](https://github.com/theseifdev/exe2app/issues)
+- **Suggest features** — Share ideas in [Discussions](https://github.com/theseifdev/exe2app/discussions)
+- **Contribute recipes** — Extends support for Windows applications
+- **Sponsor development** — Support ongoing work via [GitHub Sponsors](https://github.com/sponsors/TheSeifDev)
+- **Share knowledge** — Inform colleagues about exe2app
 
-## 📝 License
+## License
 
 MIT © 2024 exe2app contributors
 
 See [LICENSE](LICENSE) for details.
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
-- **[Wine](https://www.winehq.org/)** — Making Windows apps possible on Linux
+- **[Wine](https://www.winehq.org/)** — Enables Windows application compatibility on Linux
 - **[winetricks](https://github.com/Winetricks/winetricks)** — Automated runtime installation
-- **[AppImage](https://appimage.org/)** — Portable Linux applications
+- **[AppImage](https://appimage.org/)** — Portable Linux application format
 - **[cobra](https://github.com/spf13/cobra)** — CLI framework
-- **[lipgloss](https://github.com/charmbracelet/lipgloss)** — Beautiful CLI styling
+- **[lipgloss](https://github.com/charmbracelet/lipgloss)** — Terminal styling
 
-## 📮 Contact & Community
+## Contact & Community
 
-- **💬 Discussions:** [GitHub Discussions](https://github.com/theseifdev/exe2app/discussions) — Ask questions, share ideas, show off your setups
-- **🐛 Issues:** [GitHub Issues](https://github.com/theseifdev/exe2app/issues) — Report bugs and request features
-- **📖 FAQ:** [FAQ.md](FAQ.md) — Frequently asked questions
-- **🔧 Troubleshooting:** [TROUBLESHOOTING.md](TROUBLESHOOTING.md) — Common issues and solutions
-- **📋 Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md) — How to contribute
-- **🔒 Security:** [SECURITY.md](SECURITY.md) — Security policy
-- **📜 Code of Conduct:** [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — Community guidelines
+- **Discussions:** [GitHub Discussions](https://github.com/theseifdev/exe2app/discussions) — Questions, ideas, and showcases
+- **Issues:** [GitHub Issues](https://github.com/theseifdev/exe2app/issues) — Bug reports and feature requests
+- **FAQ:** [FAQ.md](FAQ.md) — Frequently asked questions
+- **Troubleshooting:** [TROUBLESHOOTING.md](TROUBLESHOOTING.md) — Common issues and solutions
+- **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md) — Contribution guidelines
+- **Security:** [SECURITY.md](SECURITY.md) — Security policy
+- **Code of Conduct:** [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — Community guidelines
 
-## 📚 Documentation
+## Documentation
 
-- [📘 README](README.md) — You're reading it!
-- [📗 SPEC.md](SPEC.md) — Technical specification
-- [📙 CONTRIBUTING.md](CONTRIBUTING.md) — Contribution guide
-- [📕 FAQ.md](FAQ.md) — Frequently asked questions
-- [📓 TROUBLESHOOTING.md](TROUBLESHOOTING.md) — Troubleshooting guide
-- [📔 CHANGELOG.md](CHANGELOG.md) — Version history
+- [README](README.md) — Current document
+- [SPEC.md](SPEC.md) — Technical specification
+- [CONTRIBUTING.md](CONTRIBUTING.md) — Contribution guide
+- [FAQ.md](FAQ.md) — Frequently asked questions
+- [TROUBLESHOOTING.md](TROUBLESHOOTING.md) — Troubleshooting guide
+- [CHANGELOG.md](CHANGELOG.md) — Version history
 
 ---
 
 <div align="center">
 
-### 🍷 Made with ❤️ for Linux users
+**Built for Linux users who need Windows applications.**
 
-**Running Windows apps on Linux has never been easier.**
+[Star this repository](https://github.com/theseifdev/exe2app) if you find it useful.
 
-[⭐ Star this repo](https://github.com/theseifdev/exe2app) if you find it useful!
-
-[🚀 Get Started](#-installation) • [💬 Join Discussions](https://github.com/theseifdev/exe2app/discussions) • [🐛 Report Issue](https://github.com/theseifdev/exe2app/issues) • [💖 Sponsor](https://github.com/sponsors/TheSeifDev)
+[Get Started](#installation) · [Join Discussions](https://github.com/theseifdev/exe2app/discussions) · [Report Issue](https://github.com/theseifdev/exe2app/issues) · [Sponsor](https://github.com/sponsors/TheSeifDev)
 
 ---
 
