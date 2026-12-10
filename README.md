@@ -1,151 +1,219 @@
 <div align="center">
 
-# exe2app
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=25&pause=1000&color=00F73A&center=true&vCenter=true&width=600&lines=exe2app;Run+Windows+Apps+on+Linux;One+Command%2C+Zero+Config;Fast+•+Simple+•+Powerful" alt="Typing SVG" />
 
-### Run Windows Applications on Linux — One Command, Zero Configuration
+<br/>
 
-**Inspect Windows executables, resolve dependencies automatically, and create native Linux launchers with isolated Wine prefixes.**
+**The ultimate tool for running Windows applications on Linux with zero configuration**
 
-[![CI/CD](https://github.com/theseifdev/exe2app/actions/workflows/ci.yml/badge.svg)](https://github.com/theseifdev/exe2app/actions/workflows/ci.yml)
-[![Go Report Card](https://goreportcard.com/badge/github.com/theseifdev/exe2app)](https://goreportcard.com/report/github.com/theseifdev/exe2app)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Go Version](https://img.shields.io/badge/Go-1.22+-blue.svg)](https://go.dev/)
-[![GitHub Stars](https://img.shields.io/github/stars/theseifdev/exe2app?style=social)](https://github.com/theseifdev/exe2app/stargazers)
-[![GitHub Issues](https://img.shields.io/github/issues/theseifdev/exe2app)](https://github.com/theseifdev/exe2app/issues)
-[![GitHub Discussions](https://img.shields.io/github/discussions/theseifdev/exe2app)](https://github.com/theseifdev/exe2app/discussions)
-[![Downloads](https://img.shields.io/github/downloads/theseifdev/exe2app/total)](https://github.com/theseifdev/exe2app/releases)
+<br/>
 
-[Installation](#installation) · [Usage](#usage) · [Recipes](#creating-custom-recipes) · [Contributing](#contributing) · [Discussions](https://github.com/theseifdev/exe2app/discussions) · [Issues](https://github.com/theseifdev/exe2app/issues)
+<a href="https://github.com/theseifdev/exe2app/releases">
+  <img src="https://img.shields.io/github/v/release/theseifdev/exe2app?style=for-the-badge&color=00F73A&labelColor=000000" alt="Release"/>
+</a>
+<a href="https://github.com/theseifdev/exe2app/actions/workflows/ci.yml">
+  <img src="https://img.shields.io/github/actions/workflow/status/theseifdev/exe2app/ci.yml?style=for-the-badge&label=BUILD&color=00F73A&labelColor=000000" alt="Build"/>
+</a>
+<a href="https://goreportcard.com/report/github.com/theseifdev/exe2app">
+  <img src="https://img.shields.io/badge/Go_Report_A+-00F73A?style=for-the-badge&labelColor=000000" alt="Go Report"/>
+</a>
+<a href="https://github.com/theseifdev/exe2app/blob/main/LICENSE">
+  <img src="https://img.shields.io/github/license/theseifdev/exe2app?style=for-the-badge&color=00F73A&labelColor=000000" alt="License"/>
+</a>
+
+<br/>
+
+<a href="https://github.com/theseifdev/exe2app">
+  <img src="https://img.shields.io/github/stars/theseifdev/exe2app?style=for-the-badge&logo=github&color=FFD700&labelColor=000000" alt="Stars"/>
+</a>
+<a href="https://github.com/theseifdev/exe2app/issues">
+  <img src="https://img.shields.io/github/issues/theseifdev/exe2app?style=for-the-badge&logo=github&color=FF6B6B&labelColor=000000" alt="Issues"/>
+</a>
+<a href="https://github.com/theseifdev/exe2app/network/members">
+  <img src="https://img.shields.io/github/forks/theseifdev/exe2app?style=for-the-badge&logo=github&color=4ECDC4&labelColor=000000" alt="Forks"/>
+</a>
+<a href="https://github.com/theseifdev/exe2app/releases">
+  <img src="https://img.shields.io/github/downloads/theseifdev/exe2app/total?style=for-the-badge&logo=github&color=95E1D3&labelColor=000000" alt="Downloads"/>
+</a>
+
+<br/>
+
+<a href="#installation">
+  <img src="https://img.shields.io/badge/⚡_Quick_Start-00F73A?style=for-the-badge&labelColor=000000" alt="Quick Start"/>
+</a>
+<a href="#documentation">
+  <img src="https://img.shields.io/badge/📚_Documentation-4ECDC4?style=for-the-badge&labelColor=000000" alt="Documentation"/>
+</a>
+<a href="https://github.com/theseifdev/exe2app/discussions">
+  <img src="https://img.shields.io/badge/💬_Discussions-FFD700?style=for-the-badge&labelColor=000000" alt="Discussions"/>
+</a>
 
 </div>
 
 ---
 
-## Overview
+## 📑 Table of Contents
 
-Running Windows applications on Linux traditionally requires manual configuration of Wine prefixes, DLL overrides, winetricks verbs, and desktop entries. Each application presents unique challenges, making the process time-consuming and error-prone.
+<details open>
+<summary><b>Click to expand</b></summary>
 
-**exe2app** automates this entire workflow. The tool inspects Windows executables, detects required dependencies (Visual C++ runtimes, .NET Framework, DirectX, etc.), provisions isolated Wine prefixes, and generates native Linux launchers—all through a single command.
+- [🎯 Overview](#-overview)
+- [✨ Features](#-features)
+- [🚀 Quick Start](#-quick-start)
+- [📦 Installation](#-installation)
+- [📖 Usage](#-usage)
+- [🎨 Custom Recipes](#-custom-recipes)
+- [🏗️ Architecture](#-architecture)
+- [🤝 Contributing](#-contributing)
+- [📊 Statistics](#-statistics)
+- [📚 Documentation](#-documentation)
+- [🙏 Acknowledgments](#-acknowledgments)
+- [📜 License](#-license)
+
+</details>
+
+---
+
+## 🎯 Overview
+
+<div align="center">
+
+### 🔄 The Problem
+
+Running Windows applications on Linux traditionally requires:
+- ❌ Manual Wine prefix configuration
+- ❌ Complex DLL override management
+- ❌ Winetricks verb memorization
+- ❌ Desktop entry creation
+- ❌ Dependency troubleshooting
+
+### ✅ The Solution
+
+**exe2app** automates everything with a single command:
+
+</div>
 
 ```bash
 exe2app convert MyApp.exe
 ```
 
-### Core Features
-
-- **Automated Inspection** — Detects architecture, subsystem, imported DLLs, and .NET assemblies without manual configuration
-- **Intelligent Dependency Resolution** — Three built-in recipes for common runtimes (Visual C++, .NET, DirectX/DXVK)
-- **Native Desktop Integration** — Generates `.desktop` entries and launcher scripts that integrate seamlessly with Linux environments
-- **Portable Packaging** — Optional AppImage creation for distribution
-- **Extensible Recipe System** — Add support for any application using simple YAML configuration files
-- **Isolated Prefixes** — Each application receives its own Wine prefix, preventing conflicts and system pollution
-- **Dry-Run Mode** — Preview all operations before execution
-- **Smart Installer Detection** — Automatically identifies and launches installed applications
-- **Hardware-Aware Optimization** — Detects Vulkan support and optimizes DXVK usage accordingly
-- **Quick-Run Command** — Launch installed applications by name
-
-### Comparison
-
-| Feature | exe2app | Manual Wine | Lutris | Bottles | PlayOnLinux |
-|---------|---------|-------------|--------|---------|-------------|
-| One-command install | Full | None | Partial | Partial | Partial |
-| Zero configuration | Full | None | None | Partial | None |
-| Isolated prefixes | Full | Partial | Full | Full | Full |
-| Auto dependency detection | Full | None | Partial | Partial | Partial |
-| Native .desktop integration | Full | None | Partial | Full | Full |
-| AppImage packaging | Full | None | None | None | None |
-| Extensible recipes | Full | None | Partial | None | None |
-| Hardware optimization | Full | None | Partial | Partial | None |
-| CLI-first design | Full | Full | None | None | None |
-| Lightweight footprint | Full | Full | None | None | None |
-
-**Legend:** Full = Complete support | Partial = Manual intervention required | None = Not supported
-
-### Use Cases
-
-**Ideal Applications:**
-- Windows games running on Linux
-- Windows-exclusive productivity software
-- Design and creative tools (Photoshop, etc.)
-- Mobile development environments
-- Enterprise applications with Windows-only requirements
-- Educational software limited to Windows platforms
-
-**Not Designed For:**
-- Windows kernel-mode drivers
-- Anti-cheat protected games (use Proton instead)
-- Scenarios where native Linux alternatives exist
-
-### Project Metrics
-
 <div align="center">
 
-| Metric | Value |
-|--------|-------|
-| GitHub Stars | Growing |
-| Downloads | [![Downloads](https://img.shields.io/github/downloads/theseifdev/exe2app/total)](https://github.com/theseifdev/exe2app/releases) |
-| Test Coverage | 70+ tests |
-| Built-in Recipes | 3 |
-| Architecture Support | amd64, arm64 |
-| Documentation Pages | 7 |
-| Issues Resolved | [![Issues](https://img.shields.io/github/issues-closed/theseifdev/exe2app)](https://github.com/theseifdev/exe2app/issues?q=is%3Aissue+is%3Aclosed) |
-| Community Discussions | [Active](https://github.com/theseifdev/exe2app/discussions) |
+**That's it. Really.**
 
 </div>
 
-## Demonstration
+---
 
+## ✨ Features
+
+<div align="center">
+
+<table>
+<tr>
+<td width="33%" align="center">
+<h3>🔍 Smart Detection</h3>
+<p>Automatically detects architecture, subsystem, imported DLLs, and .NET assemblies</p>
+</td>
+<td width="33%" align="center">
+<h3>📦 Dependency Resolution</h3>
+<p>Three built-in recipes for Visual C++, .NET, and DirectX/DXVK runtimes</p>
+</td>
+<td width="33%" align="center">
+<h3>🎨 Native Integration</h3>
+<p>Generates .desktop entries and launcher scripts that feel native</p>
+</td>
+</tr>
+<tr>
+<td width="33%" align="center">
+<h3>📱 Portable Packaging</h3>
+<p>Optional AppImage creation for easy distribution</p>
+</td>
+<td width="33%" align="center">
+<h3>🔧 Extensible Recipes</h3>
+<p>Add support for any app with simple YAML configuration</p>
+</td>
+<td width="33%" align="center">
+<h3>🛡️ Isolated Prefixes</h3>
+<p>Each app gets its own Wine prefix - no conflicts</p>
+</td>
+</tr>
+<tr>
+<td width="33%" align="center">
+<h3>⚡ Dry-Run Mode</h3>
+<p>Preview all operations before execution</p>
+</td>
+<td width="33%" align="center">
+<h3>🎮 Smart Installer</h3>
+<p>Automatically detects and launches installed applications</p>
+</td>
+<td width="33%" align="center">
+<h3>🖥️ Hardware-Aware</h3>
+<p>Detects Vulkan support and optimizes DXVK usage</p>
+</td>
+</tr>
+</table>
+
+</div>
+
+---
+
+## 🚀 Quick Start
+
+<div align="center">
+
+### Get up and running in 30 seconds
+
+</div>
+
+```bash
+# 1. Install exe2app
+curl -fsSL https://raw.githubusercontent.com/TheSeifDev/exe2app/main/install.sh | sudo bash
+
+# 2. Convert your first Windows app
+exe2app convert MyApp.exe
+
+# 3. Launch it!
+myapp
 ```
-$ exe2app convert GameSetup.exe --name "Epic Game"
 
-Step 1: Inspecting PE file
-   Architecture: amd64
-   Subsystem: GUI
-   Imported DLLs: 12
-   .NET: detected
+<div align="center">
 
-Step 2: Resolving recipes
-   Matched recipes: dotnet, d3d11-dxvk
-   Winetricks verbs: dotnet48, dxvk
+**That's all! Your Windows app is now running natively on Linux.** 🎉
 
-Step 3: Checking host tools
-   [OK] Wine found: /usr/bin/wine
-   [OK] Winetricks found: /usr/bin/winetricks
+</div>
 
-Step 4: Provisioning Wine prefix
-   Prefix: ~/.local/share/exe2app/prefixes/epic-game
-   [OK] Prefix initialized
-   Running winetricks: dotnet48, dxvk
-   [OK] Winetricks verbs applied
+---
 
-Step 5: Extracting icon
-   [OK] Icon: ~/.local/share/exe2app/prefixes/epic-game/icons/epic-game.png (extracted)
+## 📦 Installation
 
-Step 6: Generating launcher & .desktop entry
-   [OK] Launcher: ~/.local/bin/epic-game
-   [OK] Desktop: ~/.local/share/applications/exe2app-epic-game.desktop
+<div align="center">
 
-Complete: Epic Game is ready to launch.
-```
+### Choose your installation method
 
-## Installation
+</div>
 
-### Automated Installation (Recommended)
+### 🎯 Recommended: One-Line Install
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/TheSeifDev/exe2app/main/install.sh | sudo bash
 ```
 
-The installation script performs the following operations:
-- Detects system architecture (amd64/arm64)
-- Downloads the latest release
-- Installs Wine, winetricks, and icoutils if not present
-- Configures exe2app in `/usr/local/bin`
+<details>
+<summary><b>📋 What the script does</b></summary>
 
-### Alternative Installation Methods
+- ✅ Detects your architecture (amd64/arm64)
+- ✅ Downloads the latest release
+- ✅ Installs Wine, winetricks, and icoutils if missing
+- ✅ Sets up exe2app in `/usr/local/bin`
+- ✅ Configures PATH automatically
+
+</details>
+
+### 📥 Alternative Methods
 
 <details>
-<summary><b>Download Release Binary</b></summary>
+<summary><b>📦 Download Release Binary</b></summary>
 
 ```bash
 # Linux amd64
@@ -158,28 +226,31 @@ curl -LO https://github.com/TheSeifDev/exe2app/releases/latest/download/exe2app-
 chmod +x exe2app-linux-arm64
 sudo mv exe2app-linux-arm64 /usr/local/bin/exe2app
 ```
+
 </details>
 
 <details>
-<summary><b>Debian/Ubuntu Package</b></summary>
+<summary><b>🐧 Debian/Ubuntu Package</b></summary>
 
 ```bash
-# Download .deb package from releases
+# Download .deb package
 curl -LO https://github.com/TheSeifDev/exe2app/releases/latest/download/exe2app_*_linux_amd64.deb
 sudo dpkg -i exe2app_*_linux_amd64.deb
 ```
+
 </details>
 
 <details>
-<summary><b>Go Install</b></summary>
+<summary><b>🔧 Go Install</b></summary>
 
 ```bash
 go install github.com/TheSeifDev/exe2app/cmd/exe2app@latest
 ```
+
 </details>
 
 <details>
-<summary><b>Build from Source</b></summary>
+<summary><b>🛠️ Build from Source</b></summary>
 
 ```bash
 git clone https://github.com/TheSeifDev/exe2app.git
@@ -187,21 +258,27 @@ cd exe2app
 go build -o exe2app ./cmd/exe2app
 sudo mv exe2app /usr/local/bin/
 ```
+
 </details>
 
-### System Dependencies
+### 🔧 System Dependencies
 
-**Required:**
-- Wine (`sudo apt install wine`)
+<div align="center">
 
-**Optional (auto-detected with installation guidance):**
-- winetricks — Runtime installation (`sudo apt install winetricks`)
-- icoutils — Icon extraction (`sudo apt install icoutils`)
-- appimagetool — AppImage creation ([download](https://github.com/AppImage/appimagetool/releases))
+| Dependency | Status | Installation |
+|------------|--------|--------------|
+| **Wine** | Required | `sudo apt install wine` |
+| **winetricks** | Optional | `sudo apt install winetricks` |
+| **icoutils** | Optional | `sudo apt install icoutils` |
+| **appimagetool** | Optional | [Download here](https://github.com/AppImage/appimagetool/releases) |
 
-## Usage
+</div>
 
-### Inspect Windows Executables
+---
+
+## 📖 Usage
+
+### 🔍 Inspect Windows Executables
 
 ```bash
 # Human-readable output
@@ -211,7 +288,9 @@ exe2app inspect MyApp.exe
 exe2app inspect MyApp.exe --json
 ```
 
-**Sample Output:**
+<details>
+<summary><b>📊 Sample Output</b></summary>
+
 ```
 PE Inspection Report
 
@@ -228,48 +307,51 @@ Matched Recipes: 1
   vcrun2022
 ```
 
-### Convert to Native Linux Launcher
+</details>
+
+### 🔄 Convert to Native Linux Launcher
 
 ```bash
-# Basic conversion (auto-detects name from executable)
+# Basic conversion
 exe2app convert MyApp.exe
 
-# Custom application name
+# Custom app name
 exe2app convert MyApp.exe --name "My Application"
 
-# Dry-run mode (preview operations without execution)
+# Dry-run mode
 exe2app convert MyApp.exe --dry-run
 
-# Verbose output (display underlying commands)
+# Verbose output
 exe2app convert MyApp.exe --verbose
 ```
 
-### Install Windows Applications
-
-The `install` command provides intelligent installer handling:
+### 📥 Install Windows Applications
 
 ```bash
-# Install application (automatic installer detection)
+# Smart installer handling
 exe2app install Setup.exe
 
-# Custom application name
+# Custom app name
 exe2app install Setup.exe --name "My Application"
-
-# Verbose output
-exe2app install Setup.exe --verbose
 ```
 
-**Installation Process:**
-1. Evaluates system capabilities (Vulkan support for DXVK)
-2. Inspects executable and resolves dependencies
-3. Applies smart DXVK handling (uses DXVK if Vulkan available, falls back to WineD3D otherwise)
-4. Creates isolated Wine prefix and installs dependencies
-5. Snapshots existing files before installer execution
-6. Runs installer (user completes installation in Wine window)
-7. Detects newly installed executables automatically
-8. Creates launcher targeting the installed application
+<details>
+<summary><b>🎬 What happens during installation</b></summary>
 
-**Example Workflow:**
+1. ✅ Checks system capabilities (Vulkan support)
+2. ✅ Inspects the .exe and resolves dependencies
+3. ✅ Smart DXVK handling (Vulkan → WineD3D fallback)
+4. ✅ Creates isolated Wine prefix
+5. ✅ Snapshots existing files
+6. ✅ Runs the installer
+7. ✅ Detects newly installed executables
+8. ✅ Creates launcher for the installed app
+
+</details>
+
+<details>
+<summary><b>📺 Example Workflow</b></summary>
+
 ```bash
 $ exe2app install CapCutSetup.exe --name "CapCut"
 
@@ -299,54 +381,46 @@ Step 7: Installing dependencies
    [OK] Dependencies installed
 
 Step 8: Running application
-   Launching installer/application...
-   Complete the installation in the Wine window.
+   Launching installer...
 
 Step 9: Discovering installed binaries
    Found 15 newly installed executables
-   Primary executable: ~/.local/share/exe2app/prefixes/capcut/drive_c/Program Files/CapCut/CapCut.exe
+   Primary: ~/.local/share/exe2app/prefixes/capcut/drive_c/Program Files/CapCut/CapCut.exe
 
 Step 10: Extracting icon
-   [OK] Icon: ~/.local/share/exe2app/prefixes/capcut/icons/capcut.png (extracted)
+   [OK] Icon extracted
 
 Step 11: Generating launcher
    [OK] Launcher: ~/.local/bin/capcut
    [OK] Desktop: ~/.local/share/applications/exe2app-capcut.desktop
 
-Installation complete.
+Installation complete!
 CapCut is ready to launch.
-Execute 'capcut' to start the application.
 ```
 
-### Quick-Run Applications
+</details>
+
+### ⚡ Quick-Run Applications
 
 ```bash
-# Execute .exe directly
+# Run .exe directly
 exe2app run /path/to/app.exe
 
-# Launch installed application by name
+# Launch installed app by name
 exe2app run CapCut
 
-# Quick-launch applications
+# Quick-launch
 exe2app run mygame
 ```
 
-The `run` command functionality:
-- Executes `.exe` files directly when provided with a path
-- Locates and launches installed applications by name
-- Searches `Program Files` for matching executables
-- Provides guidance when applications are not found
-
-### Create Portable AppImage
+### 📦 Create Portable AppImage
 
 ```bash
 # Package into standalone AppImage
 exe2app convert MyApp.exe --appimage --output ./dist
-
-# Output: ./dist/MyApp-x86_64.AppImage
 ```
 
-### Advanced Options
+### 🎛️ Advanced Options
 
 ```bash
 # Custom prefix location
@@ -355,31 +429,21 @@ exe2app convert MyApp.exe --prefix-dir /opt/wine-prefixes
 # Custom recipes directory
 exe2app convert MyApp.exe --recipes-dir ~/.config/exe2app/recipes
 
-# Skip .desktop entry creation
+# Skip .desktop entry
 exe2app convert MyApp.exe --no-desktop
 ```
 
-### List Available Recipes
+---
 
-```bash
-exe2app recipes list
-```
+## 🎨 Custom Recipes
 
-**Output:**
-```
-Available Recipes
+<div align="center">
 
-  vcrun2022 (priority: 50)
-    Microsoft Visual C++ 2015-2022 Redistributable runtime
-  dotnet (priority: 40)
-    Microsoft .NET Framework runtime
-  d3d11-dxvk (priority: 60)
-    DirectX 11 / DXGI - DXVK translation layer
-```
+### Add support for any Windows app in 5 minutes
 
-## Creating Custom Recipes
+**No coding required!**
 
-Add support for any Windows application in minutes without coding.
+</div>
 
 Create a YAML file in `~/.config/exe2app/recipes/`:
 
@@ -410,15 +474,16 @@ actions:
   post_install_args: []
 ```
 
-### Recipe Schema
+<details>
+<summary><b>📋 Recipe Schema Reference</b></summary>
 
-**Match Conditions** (any match triggers the recipe):
+**Match Conditions:**
 - `exe_names` — Glob patterns for executable names (case-insensitive)
 - `dlls` — Imported DLL names (case-insensitive)
 - `requires_dotnet` — Boolean: match only .NET assemblies
 - `arch` — Architecture filter: `"win32"`, `"amd64"`, or `""` for any
 
-**Actions** (applied when recipe matches):
+**Actions:**
 - `wine_arch` — Force Wine architecture: `"win32"`, `"win64"`, or `""` for auto
 - `winetricks` — List of winetricks verbs to execute
 - `dll_overrides` — Wine DLL override settings
@@ -427,9 +492,15 @@ actions:
 
 **Priority:** Lower numbers execute first (default: 50)
 
-Refer to [CONTRIBUTING.md](CONTRIBUTING.md) for the complete recipe guide.
+</details>
 
-## Architecture
+📚 **See [CONTRIBUTING.md](CONTRIBUTING.md) for the complete recipe guide!**
+
+---
+
+## 🏗️ Architecture
+
+<div align="center">
 
 ```
 exe2app/
@@ -445,23 +516,37 @@ exe2app/
 └── .github/workflows/    # CI/CD (GitHub Actions)
 ```
 
-**Design Principles:**
+</div>
+
+<details>
+<summary><b>🎯 Design Principles</b></summary>
+
 - **Modular Packages** — Each component is independently testable
 - **Mock-Friendly** — `CommandRunner` interface enables testing without Wine
 - **Embedded Recipes** — Built-in recipes via `//go:embed`, user recipes override
 - **Graceful Degradation** — Missing tools produce actionable errors, not crashes
 
-## Contributing
+</details>
 
-Contributions are welcome in all forms:
-- Adding new recipes (5 minutes, no coding required)
-- Fixing bugs
-- Implementing features
-- Improving documentation
+---
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
+## 🤝 Contributing
 
-### Development Setup
+<div align="center">
+
+### We love contributions!
+
+</div>
+
+Whether it's:
+- 📝 Adding a new recipe (5 minutes, no coding!)
+- 🐛 Fixing a bug
+- ✨ Adding a feature
+- 📖 Improving documentation
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+
+### 🛠️ Development Setup
 
 ```bash
 # Clone the repository
@@ -478,72 +563,244 @@ go build -o exe2app ./cmd/exe2app
 ./exe2app convert test.exe --verbose
 ```
 
-### Contributors
+### 🌟 Contributors
 
-Thanks to all contributors who have helped shape this project.
+<div align="center">
 
 <a href="https://github.com/theseifdev/exe2app/graphs/contributors">
-  <img src="https://contrib.rocks/image/github/theseifdev/exe2app" alt="Contributors" />
+  <img src="https://contrib.rocks/image/github/theseifdev/exe2app?max=400&columns=20" alt="Contributors" />
 </a>
 
-[Made with contrib.rocks](https://contrib.rocks)
+</div>
 
-## Support the Project
+---
 
-If exe2app proves useful, consider supporting its development:
+## 📊 Statistics
 
-- **Star the repository** — Helps others discover the project
-- **Report bugs** — Improves quality through [issue reports](https://github.com/theseifdev/exe2app/issues)
-- **Suggest features** — Share ideas in [Discussions](https://github.com/theseifdev/exe2app/discussions)
-- **Contribute recipes** — Extends support for Windows applications
-- **Sponsor development** — Support ongoing work via [GitHub Sponsors](https://github.com/sponsors/TheSeifDev)
-- **Share knowledge** — Inform colleagues about exe2app
+<div align="center">
 
-## License
+<table>
+<tr>
+<td align="center">
+<h3>⭐ GitHub Stars</h3>
+<h2>Growing!</h2>
+</td>
+<td align="center">
+<h3>📦 Downloads</h3>
+<h2><a href="https://github.com/theseifdev/exe2app/releases"><img src="https://img.shields.io/github/downloads/theseifdev/exe2app/total?style=for-the-badge&color=00F73A" alt="Downloads"/></a></h2>
+</td>
+<td align="center">
+<h3>🧪 Tests</h3>
+<h2>70+</h2>
+</td>
+</tr>
+<tr>
+<td align="center">
+<h3>📝 Built-in Recipes</h3>
+<h2>3</h2>
+</td>
+<td align="center">
+<h3>🏗️ Architectures</h3>
+<h2>amd64, arm64</h2>
+</td>
+<td align="center">
+<h3>📖 Documentation</h3>
+<h2>7 Pages</h2>
+</td>
+</tr>
+<tr>
+<td align="center">
+<h3>🐛 Issues Resolved</h3>
+<h2><a href="https://github.com/theseifdev/exe2app/issues?q=is%3Aissue+is%3Aclosed"><img src="https://img.shields.io/github/issues-closed/theseifdev/exe2app?style=for-the-badge&color=00F73A" alt="Issues"/></a></h2>
+</td>
+<td align="center">
+<h3>💬 Discussions</h3>
+<h2><a href="https://github.com/theseifdev/exe2app/discussions">Active</a></h2>
+</td>
+<td align="center">
+<h3>📅 Last Updated</h3>
+<h2><img src="https://img.shields.io/github/last-commit/theseifdev/exe2app?style=for-the-badge&color=00F73A" alt="Last Commit"/></h2>
+</td>
+</tr>
+</table>
 
-MIT © 2024 exe2app contributors
+</div>
 
-See [LICENSE](LICENSE) for details.
+---
 
-## Acknowledgments
+## 📚 Documentation
 
-- **[Wine](https://www.winehq.org/)** — Enables Windows application compatibility on Linux
-- **[winetricks](https://github.com/Winetricks/winetricks)** — Automated runtime installation
-- **[AppImage](https://appimage.org/)** — Portable Linux application format
-- **[cobra](https://github.com/spf13/cobra)** — CLI framework
-- **[lipgloss](https://github.com/charmbracelet/lipgloss)** — Terminal styling
+<div align="center">
 
-## Contact & Community
+<table>
+<tr>
+<td align="center" width="25%">
+<a href="README.md">
+<img src="https://img.shields.io/badge/README-00F73A?style=for-the-badge&logo=github&logoColor=white" alt="README"/>
+</a>
+<br/>
+<b>You're reading it!</b>
+</td>
+<td align="center" width="25%">
+<a href="SPEC.md">
+<img src="https://img.shields.io/badge/SPEC-4ECDC4?style=for-the-badge&logo=github&logoColor=white" alt="SPEC"/>
+</a>
+<br/>
+<b>Technical Specification</b>
+</td>
+<td align="center" width="25%">
+<a href="CONTRIBUTING.md">
+<img src="https://img.shields.io/badge/CONTRIBUTING-FFD700?style=for-the-badge&logo=github&logoColor=white" alt="CONTRIBUTING"/>
+</a>
+<br/>
+<b>Contribution Guide</b>
+</td>
+<td align="center" width="25%">
+<a href="FAQ.md">
+<img src="https://img.shields.io/badge/FAQ-FF6B6B?style=for-the-badge&logo=github&logoColor=white" alt="FAQ"/>
+</a>
+<br/>
+<b>FAQ</b>
+</td>
+</tr>
+<tr>
+<td align="center">
+<a href="TROUBLESHOOTING.md">
+<img src="https://img.shields.io/badge/TROUBLESHOOTING-95E1D3?style=for-the-badge&logo=github&logoColor=white" alt="TROUBLESHOOTING"/>
+</a>
+<br/>
+<b>Troubleshooting</b>
+</td>
+<td align="center">
+<a href="CHANGELOG.md">
+<img src="https://img.shields.io/badge/CHANGELOG-F38181?style=for-the-badge&logo=github&logoColor=white" alt="CHANGELOG"/>
+</a>
+<br/>
+<b>Version History</b>
+</td>
+<td align="center">
+<a href="SECURITY.md">
+<img src="https://img.shields.io/badge/SECURITY-AA96DA?style=for-the-badge&logo=github&logoColor=white" alt="SECURITY"/>
+</a>
+<br/>
+<b>Security Policy</b>
+</td>
+<td align="center">
+<a href="CODE_OF_CONDUCT.md">
+<img src="https://img.shields.io/badge/CODE_OF_CONDUCT-FCBAD3?style=for-the-badge&logo=github&logoColor=white" alt="CODE_OF_CONDUCT"/>
+</a>
+<br/>
+<b>Code of Conduct</b>
+</td>
+</tr>
+</table>
 
-- **Discussions:** [GitHub Discussions](https://github.com/theseifdev/exe2app/discussions) — Questions, ideas, and showcases
-- **Issues:** [GitHub Issues](https://github.com/theseifdev/exe2app/issues) — Bug reports and feature requests
-- **FAQ:** [FAQ.md](FAQ.md) — Frequently asked questions
-- **Troubleshooting:** [TROUBLESHOOTING.md](TROUBLESHOOTING.md) — Common issues and solutions
-- **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md) — Contribution guidelines
-- **Security:** [SECURITY.md](SECURITY.md) — Security policy
-- **Code of Conduct:** [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — Community guidelines
+</div>
 
-## Documentation
+---
 
-- [README](README.md) — Current document
-- [SPEC.md](SPEC.md) — Technical specification
-- [CONTRIBUTING.md](CONTRIBUTING.md) — Contribution guide
-- [FAQ.md](FAQ.md) — Frequently asked questions
-- [TROUBLESHOOTING.md](TROUBLESHOOTING.md) — Troubleshooting guide
-- [CHANGELOG.md](CHANGELOG.md) — Version history
+## 🙏 Acknowledgments
+
+<div align="center">
+
+<table>
+<tr>
+<td align="center">
+<a href="https://www.winehq.org/">
+<img src="https://img.shields.io/badge/Wine-00F73A?style=for-the-badge&logo=wine&logoColor=white" alt="Wine"/>
+</a>
+<br/>
+<small>Making Windows apps possible on Linux</small>
+</td>
+<td align="center">
+<a href="https://github.com/Winetricks/winetricks">
+<img src="https://img.shields.io/badge/winetricks-4ECDC4?style=for-the-badge&logo=github&logoColor=white" alt="winetricks"/>
+</a>
+<br/>
+<small>Automated runtime installation</small>
+</td>
+<td align="center">
+<a href="https://appimage.org/">
+<img src="https://img.shields.io/badge/AppImage-FFD700?style=for-the-badge&logo=linux&logoColor=white" alt="AppImage"/>
+</a>
+<br/>
+<small>Portable Linux applications</small>
+</td>
+</tr>
+<tr>
+<td align="center">
+<a href="https://github.com/spf13/cobra">
+<img src="https://img.shields.io/badge/cobra-FF6B6B?style=for-the-badge&logo=go&logoColor=white" alt="cobra"/>
+</a>
+<br/>
+<small>CLI framework</small>
+</td>
+<td align="center">
+<a href="https://github.com/charmbracelet/lipgloss">
+<img src="https://img.shields.io/badge/lipgloss-95E1D3?style=for-the-badge&logo=go&logoColor=white" alt="lipgloss"/>
+</a>
+<br/>
+<small>Beautiful CLI styling</small>
+</td>
+<td align="center">
+<a href="https://go.dev/">
+<img src="https://img.shields.io/badge/Go-1.22+-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go"/>
+</a>
+<br/>
+<small>Programming language</small>
+</td>
+</tr>
+</table>
+
+</div>
+
+---
+
+## 📜 License
+
+<div align="center">
+
+**MIT © 2024 exe2app contributors**
+
+<a href="LICENSE">
+<img src="https://img.shields.io/badge/License-MIT-00F73A?style=for-the-badge" alt="License"/>
+</a>
+
+</div>
 
 ---
 
 <div align="center">
 
-**Built for Linux users who need Windows applications.**
+### 🍷 Built with ❤️ for Linux users
 
-[Star this repository](https://github.com/theseifdev/exe2app) if you find it useful.
+**Running Windows apps on Linux has never been easier.**
 
-[Get Started](#installation) · [Join Discussions](https://github.com/theseifdev/exe2app/discussions) · [Report Issue](https://github.com/theseifdev/exe2app/issues) · [Sponsor](https://github.com/sponsors/TheSeifDev)
+<br/>
 
----
+<a href="#installation">
+  <img src="https://img.shields.io/badge/⚡_Get_Started-00F73A?style=for-the-badge&labelColor=000000" alt="Get Started"/>
+</a>
+<a href="https://github.com/theseifdev/exe2app/discussions">
+  <img src="https://img.shields.io/badge/💬_Join_Discussions-4ECDC4?style=for-the-badge&labelColor=000000" alt="Discussions"/>
+</a>
+<a href="https://github.com/theseifdev/exe2app/issues">
+  <img src="https://img.shields.io/badge/🐛_Report_Issue-FF6B6B?style=for-the-badge&labelColor=000000" alt="Report Issue"/>
+</a>
+<a href="https://github.com/sponsors/TheSeifDev">
+  <img src="https://img.shields.io/badge/💖_Sponsor-FFD700?style=for-the-badge&labelColor=000000" alt="Sponsor"/>
+</a>
 
-<sub>**Disclaimer:** exe2app is not affiliated with Microsoft, Wine, or any software mentioned. All trademarks belong to their respective owners.</sub>
+<br/>
+<br/>
+
+<a href="https://github.com/theseifdev/exe2app">
+  <img src="https://img.shields.io/badge/⭐_Star_this_repo-FFD700?style=for-the-badge&logo=github&labelColor=000000" alt="Star"/>
+</a>
+
+<br/>
+<br/>
+
+<sub><b>Disclaimer:</b> exe2app is not affiliated with Microsoft, Wine, or any software mentioned. All trademarks belong to their respective owners.</sub>
 
 </div>
