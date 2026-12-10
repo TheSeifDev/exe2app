@@ -1,0 +1,193 @@
+name: Recipe Submission
+description: Submit a new recipe for Windows application support
+title: "[Recipe]: "
+labels: ["recipe", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing a recipe! Recipes help exe2app support more Windows applications.
+        
+        **Before submitting:**
+        - Test your recipe with the actual Windows application
+        - Make sure winetricks verbs work correctly
+        - Verify DLL overrides are correct
+
+  - type: input
+    id: app-name
+    attributes:
+      label: Application Name
+      description: What is the name of the Windows application?
+      placeholder: "e.g., CapCut, Photoshop, Visual Studio"
+    validations:
+      required: true
+
+  - type: input
+    id: app-version
+    attributes:
+      label: Application Version
+      description: What version of the application did you test with?
+      placeholder: "e.g., 2024, 3.5.1, Latest"
+    validations:
+      required: true
+
+  - type: input
+    id: exe-name
+    attributes:
+      label: Executable Name
+      description: What is the main executable file name?
+      placeholder: "e.g., CapCut.exe, setup.exe"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: app-type
+    attributes:
+      label: Application Type
+      description: What type of application is this?
+      options:
+        - Game
+        - Productivity Software
+        - Design/Creative Software
+        - Development Tool
+        - Multimedia Player
+        - Office Software
+        - Utility
+        - Installer/Runtime
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: recipe
+    attributes:
+      label: Recipe YAML
+      description: Paste your complete recipe YAML here
+      placeholder: |
+        name: myapp-custom
+        description: MyApp with custom dependencies
+        priority: 50
+        
+        match:
+          exe_names:
+            - "MyApp.exe"
+          dlls:
+            - myruntime.dll
+        
+        actions:
+          wine_arch: ""
+          winetricks:
+            - vcrun2022
+          dll_overrides:
+            myruntime.dll: native,builtin
+          env: {}
+          post_install_args: []
+      render: yaml
+    validations:
+      required: true
+
+  - type: textarea
+    id: testing
+    attributes:
+      label: Testing Results
+      description: Describe your testing results
+      placeholder: |
+        **Test Environment:**
+        - OS: Ubuntu 22.04 LTS
+        - Wine version: 9.0
+        - exe2app version: 0.1.0
+        
+        **Test Results:**
+        - ✅ Application installs successfully
+        - ✅ Application launches
+        - ✅ Main features work
+        - ⚠️ Some features have issues (describe)
+        
+        **Notes:**
+        - Any special instructions or known issues
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies Explained
+      description: Explain why each dependency is needed
+      placeholder: |
+        **Winetricks verbs:**
+        - `vcrun2022`: Required for Visual C++ runtime
+        - `dotnet48`: Required for .NET Framework
+        
+        **DLL overrides:**
+        - `myruntime.dll`: Native version works better than builtin
+        
+        **Environment variables:**
+        - `MYAPP_CONFIG`: Points to configuration file
+    validations:
+      required: true
+
+  - type: dropdown
+    id: dxvk
+    attributes:
+      label: DXVK Required?
+      description: Does this application need DXVK for graphics?
+      options:
+        - "No"
+        - "Yes (Vulkan required)"
+        - "Optional (works with or without)"
+        - "Not applicable (no graphics)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: architecture
+    attributes:
+      label: Architecture Support
+      description: Which architectures does this recipe support?
+      options:
+        - amd64 only
+        - arm64 only
+        - Both amd64 and arm64
+        - Any
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Recipe Checklist
+      options:
+        - label: I have tested this recipe with the actual application
+          required: true
+        - label: All winetricks verbs work correctly
+          required: true
+        - label: DLL overrides are tested and correct
+          required: true
+        - label: Application launches successfully
+          required: true
+        - label: Main features work as expected
+          required: true
+        - label: I have documented any known issues or limitations
+          required: true
+
+  - type: textarea
+    id: known-issues
+    attributes:
+      label: Known Issues
+      description: Are there any known issues or limitations with this recipe?
+      placeholder: |
+        - Feature X doesn't work
+        - Performance issue with Y
+        - Requires manual step Z
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: If applicable, add screenshots showing the application working
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Notes
+      description: Any other information that would be helpful

@@ -1,0 +1,80 @@
+# Labeler configuration for automatic PR labeling
+# See: https://github.com/actions/labeler
+
+# Recipe changes
+recipe:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'recipes/**/*'
+          - 'internal/recipe/**/*'
+
+# Wine-related changes
+wine:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'internal/wine/**/*'
+
+# PE inspection changes
+pe:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'internal/pe/**/*'
+
+# Icon extraction changes
+icon:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'internal/icon/**/*'
+
+# Bundle/desktop changes
+bundle:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'internal/bundle/**/*'
+
+# UI changes
+ui:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'internal/ui/**/*'
+
+# CLI changes
+cli:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'cmd/**/*'
+
+# Documentation changes
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '*.md'
+          - 'docs/**/*'
+          - '.github/**/*.md'
+
+# Test changes
+tests:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '**/*_test.go'
+          - 'tests/**/*'
+
+# CI/CD changes
+ci-cd:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '.github/workflows/**/*'
+          - '.goreleaser.yml'
+
+# Installation script changes
+installation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'install.sh'
+
+# Dependencies
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'go.mod'
+          - 'go.sum'

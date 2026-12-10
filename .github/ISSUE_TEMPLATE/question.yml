@@ -1,0 +1,72 @@
+name: Question
+description: Ask a question about using exe2app
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have a question about exe2app? We're here to help!
+        
+        **Before asking:**
+        - Check the [FAQ](https://github.com/TheSeifDev/exe2app/blob/main/FAQ.md)
+        - Check the [Troubleshooting Guide](https://github.com/TheSeifDev/exe2app/blob/main/TROUBLESHOOTING.md)
+        - Search [existing discussions](https://github.com/TheSeifDev/exe2app/discussions)
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Question Category
+      description: What is your question about?
+      options:
+        - Installation
+        - Usage
+        - Recipes
+        - Wine Configuration
+        - Troubleshooting
+        - Development
+        - Contributing
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Your Question
+      description: What would you like to know?
+      placeholder: Ask your question here...
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Provide any relevant context that might help us answer your question
+      placeholder: |
+        - What are you trying to accomplish?
+        - What have you tried so far?
+        - Any error messages?
+
+  - type: textarea
+    id: system
+    attributes:
+      label: System Information
+      description: Your system details (if relevant)
+      placeholder: |
+        - OS: Ubuntu 22.04 LTS
+        - exe2app version: 0.1.0
+        - Wine version: 9.0
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched the FAQ
+          required: true
+        - label: I have searched the Troubleshooting Guide
+          required: true
+        - label: I have searched existing discussions
+          required: true

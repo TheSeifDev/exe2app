@@ -1,0 +1,16 @@
+{
+  "ignorePatterns": [
+    {
+      "pattern": "^https://github.com/TheSeifDev/exe2app/compare/"
+    },
+    {
+      "pattern": "^https://contrib.rocks/"
+    }
+  ],
+  "replacementPatterns": [],
+  "timeout": "20s",
+  "retryOn429": true,
+  "retryCount": 3,
+  "fallbackRetryDelay": "30s",
+  "statusCode": [200, 206, 429]
+}

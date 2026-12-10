@@ -1,0 +1,180 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  release:
+    name: Create Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+          cache: true
+
+      - name: Run tests
+        run: |
+          go test -race -v ./...
+          go vet ./...
+          if [ -n "$(gofmt -l .)" ]; then
+            echo "Code is not formatted. Run 'gofmt -w .'"
+            exit 1
+          fi
+
+      - name: Build binaries
+        run: |
+          VERSION=${GITHUB_REF_NAME#v}
+          
+          # Build for linux/amd64
+          GOOS=linux GOARCH=amd64 go build -ldflags="-s -w -X main.version=${VERSION}" -o exe2app-${VERSION}-linux-amd64 ./cmd/exe2app
+          chmod +x exe2app-${VERSION}-linux-amd64
+          sha256sum exe2app-${VERSION}-linux-amd64 > exe2app-${VERSION}-linux-amd64.sha256
+          
+          # Build for linux/arm64
+          GOOS=linux GOARCH=arm64 go build -ldflags="-s -w -X main.version=${VERSION}" -o exe2app-${VERSION}-linux-arm64 ./cmd/exe2app
+          chmod +x exe2app-${VERSION}-linux-arm64
+          sha256sum exe2app-${VERSION}-linux-arm64 > exe2app-${VERSION}-linux-arm64.sha256
+          
+          # Create checksums file
+          sha256sum exe2app-${VERSION}-* > checksums.txt
+
+      - name: Create Debian package (amd64)
+        run: |
+          VERSION=${GITHUB_REF_NAME#v}
+          
+          # Create package structure
+          mkdir -p deb/DEBIAN
+          mkdir -p deb/usr/local/bin
+          mkdir -p deb/usr/share/doc/exe2app
+          mkdir -p deb/usr/share/man/man1
+          
+          # Copy binary
+          cp exe2app-${VERSION}-linux-amd64 deb/usr/local/bin/exe2app
+          
+          # Create control file
+          cat > deb/DEBIAN/control << EOF
+          Package: exe2app
+          Version: ${VERSION}
+          Section: utils
+          Priority: optional
+          Architecture: amd64
+          Depends: wine, winetricks
+          Maintainer: TheSeifDev <contact@theseif.dev>
+          Description: Run Windows apps on Linux — one command, zero config
+           exe2app inspects Windows executables, resolves dependencies automatically,
+           and creates native Linux launchers with isolated Wine prefixes.
+          EOF
+          
+          # Create copyright file
+          cat > deb/usr/share/doc/exe2app/copyright << EOF
+          Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+          Upstream-Name: exe2app
+          Upstream-Contact: TheSeifDev <contact@theseif.dev>
+          Source: https://github.com/TheSeifDev/exe2app
+          
+          Files: *
+          Copyright: 2024 exe2app contributors
+          License: MIT
+          EOF
+          
+          # Build package
+          dpkg-deb --build deb exe2app_${VERSION}_amd64.deb
+
+      - name: Generate release notes
+        id: release_notes
+        run: |
+          VERSION=${GITHUB_REF_NAME#v}
+          
+          cat > release_notes.md << EOF
+          ## 🍷 exe2app v${VERSION}
+          
+          ### What's New
+          
+          This release includes bug fixes, performance improvements, and new features.
+          
+          See the [CHANGELOG](https://github.com/TheSeifDev/exe2app/blob/main/CHANGELOG.md) for detailed changes.
+          
+          ### Installation
+          
+          #### Quick Install (Recommended)
+          \`\`\`bash
+          curl -fsSL https://raw.githubusercontent.com/TheSeifDev/exe2app/main/install.sh | sudo bash
+          \`\`\`
+          
+          #### Manual Download
+          
+          **Linux (amd64):**
+          \`\`\`bash
+          wget https://github.com/TheSeifDev/exe2app/releases/download/v${VERSION}/exe2app-${VERSION}-linux-amd64
+          chmod +x exe2app-${VERSION}-linux-amd64
+          sudo mv exe2app-${VERSION}-linux-amd64 /usr/local/bin/exe2app
+          \`\`\`
+          
+          **Linux (arm64):**
+          \`\`\`bash
+          wget https://github.com/TheSeifDev/exe2app/releases/download/v${VERSION}/exe2app-${VERSION}-linux-arm64
+          chmod +x exe2app-${VERSION}-linux-arm64
+          sudo mv exe2app-${VERSION}-linux-arm64 /usr/local/bin/exe2app
+          \`\`\`
+          
+          **Debian/Ubuntu (amd64):**
+          \`\`\`bash
+          wget https://github.com/TheSeifDev/exe2app/releases/download/v${VERSION}/exe2app_${VERSION}_amd64.deb
+          sudo dpkg -i exe2app_${VERSION}_amd64.deb
+          \`\`\`
+          
+          #### Verify Download
+          \`\`\`bash
+          sha256sum -c checksums.txt
+          \`\`\`
+          
+          ### Documentation
+          
+          - 📖 [README](https://github.com/TheSeifDev/exe2app#readme)
+          - 📗 [FAQ](https://github.com/TheSeifDev/exe2app/blob/main/FAQ.md)
+          - 🔧 [Troubleshooting](https://github.com/TheSeifDev/exe2app/blob/main/TROUBLESHOOTING.md)
+          - 📝 [Contributing](https://github.com/TheSeifDev/exe2app/blob/main/CONTRIBUTING.md)
+          
+          ### Full Changelog
+          
+          See [CHANGELOG.md](https://github.com/TheSeifDev/exe2app/blob/main/CHANGELOG.md) for the complete changelog.
+          
+          ---
+          
+          **Full Changelog**: https://github.com/TheSeifDev/exe2app/compare/v0.0.0...v${VERSION}
+          EOF
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "exe2app v${{ github.ref_name }}"
+          body_path: release_notes.md
+          draft: false
+          prerelease: false
+          files: |
+            exe2app-*-linux-*
+            exe2app_*_amd64.deb
+            checksums.txt
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Update latest release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 GitHub Discussions
+    url: https://github.com/TheSeifDev/exe2app/discussions
+    about: Ask questions, share ideas, and connect with the community
+  - name: 📖 FAQ
+    url: https://github.com/TheSeifDev/exe2app/blob/main/FAQ.md
+    about: Check our FAQ for common questions and answers
+  - name: 🔧 Troubleshooting Guide
+    url: https://github.com/TheSeifDev/exe2app/blob/main/TROUBLESHOOTING.md
+    about: Find solutions to common issues
+  - name: 📚 Documentation
+    url: https://github.com/TheSeifDev/exe2app#readme
+    about: Read the full documentation

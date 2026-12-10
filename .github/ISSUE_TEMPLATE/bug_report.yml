@@ -1,0 +1,123 @@
+name: Bug Report
+description: Report a bug or issue with exe2app
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please fill out the sections below to help us understand and reproduce the issue.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: A clear and concise description of what the bug is.
+      placeholder: Tell us what happened...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Steps to reproduce the behavior
+      placeholder: |
+        1. Run command '...'
+        2. With executable '...'
+        3. See error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: A clear and concise description of what you expected to happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      description: What actually happened?
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs & Output
+      description: Please copy and paste any relevant log output. Run with `--verbose` flag for detailed output.
+      render: shell
+
+  - type: input
+    id: exe2app-version
+    attributes:
+      label: exe2app Version
+      description: What version of exe2app are you running?
+      placeholder: "Run: exe2app version"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating System
+      description: What OS are you using?
+      placeholder: "e.g., Ubuntu 22.04 LTS, Debian 12"
+    validations:
+      required: true
+
+  - type: input
+    id: wine-version
+    attributes:
+      label: Wine Version
+      description: What version of Wine do you have installed?
+      placeholder: "Run: wine --version"
+    validations:
+      required: true
+
+  - type: input
+    id: executable
+    attributes:
+      label: Windows Executable
+      description: What .exe file are you trying to use? (if applicable)
+      placeholder: "e.g., MyApp.exe, Setup.exe"
+
+  - type: dropdown
+    id: command
+    attributes:
+      label: Command Used
+      description: Which exe2app command were you using?
+      options:
+        - inspect
+        - convert
+        - install
+        - run
+        - recipes list
+        - version
+        - Other (specify in description)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched existing issues to avoid duplicates
+          required: true
+        - label: I have read the [FAQ](https://github.com/TheSeifDev/exe2app/blob/main/FAQ.md)
+          required: true
+        - label: I have read the [Troubleshooting Guide](https://github.com/TheSeifDev/exe2app/blob/main/TROUBLESHOOTING.md)
+          required: true
+        - label: I am using the latest version of exe2app
+          required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Context
+      description: Add any other context about the problem here (screenshots, error messages, etc.)

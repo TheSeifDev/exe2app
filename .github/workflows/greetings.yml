@@ -1,0 +1,60 @@
+name: Greetings
+
+on:
+  pull_request_target:
+    types: [opened]
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  greet:
+    name: Greet New Contributors
+    runs-on: ubuntu-latest
+    steps:
+      - name: Greet new contributors
+        uses: actions/first-interaction@v1
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          issue-message: |
+            # 👋 Welcome!
+            
+            Thank you for opening your first issue in **exe2app**! 🍷
+            
+            We appreciate you taking the time to help improve the project. Here are some helpful resources:
+            
+            - 📖 [FAQ](https://github.com/TheSeifDev/exe2app/blob/main/FAQ.md) - Common questions and answers
+            - 🔧 [Troubleshooting Guide](https://github.com/TheSeifDev/exe2app/blob/main/TROUBLESHOOTING.md) - Solutions to common issues
+            - 📚 [Documentation](https://github.com/TheSeifDev/exe2app#readme) - Full documentation
+            - 💬 [Discussions](https://github.com/TheSeifDev/exe2app/discussions) - Ask questions and share ideas
+            
+            A maintainer will review your issue soon. In the meantime, please make sure you've included:
+            - ✅ Clear description of the issue
+            - ✅ Steps to reproduce (if applicable)
+            - ✅ Expected vs actual behavior
+            - ✅ System information (OS, Wine version, exe2app version)
+            
+            Thank you for being part of our community! 🎉
+            
+          pr-message: |
+            # 🎉 Welcome!
+            
+            Thank you for opening your first pull request in **exe2app**! 🍷
+            
+            We're excited to have you as a contributor! Here are some helpful resources:
+            
+            - 📖 [Contributing Guide](https://github.com/TheSeifDev/exe2app/blob/main/CONTRIBUTING.md) - How to contribute
+            - 📝 [Recipe Guide](https://github.com/TheSeifDev/exe2app/blob/main/CONTRIBUTING.md#adding-a-new-recipe) - Adding new recipes
+            - 🧪 [Testing Guide](https://github.com/TheSeifDev/exe2app/blob/main/CONTRIBUTING.md#testing) - How to test your changes
+            
+            A maintainer will review your PR soon. In the meantime, please make sure:
+            - ✅ Code follows Go best practices
+            - ✅ Tests pass (`go test ./...`)
+            - ✅ Code is formatted (`gofmt -l .`)
+            - ✅ No `go vet` warnings (`go vet ./...`)
+            - ✅ Documentation is updated (if needed)
+            
+            Thank you for contributing to exe2app! 🚀
