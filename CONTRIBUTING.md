@@ -85,6 +85,8 @@ Recipes trigger when **any** of these conditions match:
   - `"amd64"`: 64-bit only
   - `""` or omit: Any architecture
 
+**Important:** Recipes must specify at least one match condition. A recipe with no match criteria will never match any executable (this prevents accidentally matching everything).
+
 ### Actions
 
 When a recipe matches, these actions are applied:

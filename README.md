@@ -6,16 +6,16 @@
 
 **Inspect Windows executables, resolve dependencies automatically, and create native Linux launchers with isolated Wine prefixes.**
 
-[![CI/CD](https://github.com/theseifdev/exe2app/actions/workflows/ci.yml/badge.svg)](https://github.com/theseifdev/exe2app/actions/workflows/ci.yml)
-[![Go Report Card](https://goreportcard.com/badge/github.com/theseifdev/exe2app)](https://goreportcard.com/report/github.com/theseifdev/exe2app)
+[![CI/CD](https://github.com/TheSeifDev/exe2app/actions/workflows/ci.yml/badge.svg)](https://github.com/TheSeifDev/exe2app/actions/workflows/ci.yml)
+[![Go Report Card](https://goreportcard.com/badge/github.com/TheSeifDev/exe2app)](https://goreportcard.com/report/github.com/TheSeifDev/exe2app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Go Version](https://img.shields.io/badge/Go-1.22+-blue.svg)](https://go.dev/)
-[![GitHub Stars](https://img.shields.io/github/stars/theseifdev/exe2app?style=social)](https://github.com/theseifdev/exe2app/stargazers)
-[![GitHub Issues](https://img.shields.io/github/issues/theseifdev/exe2app)](https://github.com/theseifdev/exe2app/issues)
-[![GitHub Discussions](https://img.shields.io/github/discussions/theseifdev/exe2app)](https://github.com/theseifdev/exe2app/discussions)
-[![Downloads](https://img.shields.io/github/downloads/theseifdev/exe2app/total)](https://github.com/theseifdev/exe2app/releases)
+[![GitHub Stars](https://img.shields.io/github/stars/TheSeifDev/exe2app?style=social)](https://github.com/TheSeifDev/exe2app/stargazers)
+[![GitHub Issues](https://img.shields.io/github/issues/TheSeifDev/exe2app)](https://github.com/TheSeifDev/exe2app/issues)
+[![GitHub Discussions](https://img.shields.io/github/discussions/TheSeifDev/exe2app)](https://github.com/TheSeifDev/exe2app/discussions)
+[![Downloads](https://img.shields.io/github/downloads/TheSeifDev/exe2app/total)](https://github.com/TheSeifDev/exe2app/releases)
 
-[Installation](#installation) · [Usage](#usage) · [Recipes](#creating-custom-recipes) · [Contributing](#contributing) · [Discussions](https://github.com/theseifdev/exe2app/discussions) · [Issues](https://github.com/theseifdev/exe2app/issues)
+[Installation](#installation) · [Usage](#usage) · [Recipes](#creating-custom-recipes) · [Contributing](#contributing) · [Discussions](https://github.com/TheSeifDev/exe2app/discussions) · [Issues](https://github.com/TheSeifDev/exe2app/issues)
 
 </div>
 
@@ -83,13 +83,13 @@ exe2app convert MyApp.exe
 | Metric | Value |
 |--------|-------|
 | GitHub Stars | Growing |
-| Downloads | [![Downloads](https://img.shields.io/github/downloads/theseifdev/exe2app/total)](https://github.com/theseifdev/exe2app/releases) |
+| Downloads | [![Downloads](https://img.shields.io/github/downloads/TheSeifDev/exe2app/total)](https://github.com/TheSeifDev/exe2app/releases) |
 | Test Coverage | 70+ tests |
 | Built-in Recipes | 3 |
 | Architecture Support | amd64, arm64 |
 | Documentation Pages | 7 |
-| Issues Resolved | [![Issues](https://img.shields.io/github/issues-closed/theseifdev/exe2app)](https://github.com/theseifdev/exe2app/issues?q=is%3Aissue+is%3Aclosed) |
-| Community Discussions | [Active](https://github.com/theseifdev/exe2app/discussions) |
+| Issues Resolved | [![Issues](https://img.shields.io/github/issues-closed/TheSeifDev/exe2app)](https://github.com/TheSeifDev/exe2app/issues?q=is%3Aissue+is%3Aclosed) |
+| Community Discussions | [Active](https://github.com/TheSeifDev/exe2app/discussions) |
 
 </div>
 
@@ -418,6 +418,8 @@ actions:
 - `requires_dotnet` — Boolean: match only .NET assemblies
 - `arch` — Architecture filter: `"win32"`, `"amd64"`, or `""` for any
 
+**Note:** Recipes must specify at least one match condition to prevent accidentally matching all executables.
+
 **Actions** (applied when recipe matches):
 - `wine_arch` — Force Wine architecture: `"win32"`, `"win64"`, or `""` for auto
 - `winetricks` — List of winetricks verbs to execute
@@ -465,7 +467,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
 
 ```bash
 # Clone the repository
-git clone https://github.com/theseifdev/exe2app.git
+git clone https://github.com/TheSeifDev/exe2app.git
 cd exe2app
 
 # Run tests
@@ -482,8 +484,8 @@ go build -o exe2app ./cmd/exe2app
 
 Thanks to all contributors who have helped shape this project.
 
-<a href="https://github.com/theseifdev/exe2app/graphs/contributors">
-  <img src="https://contrib.rocks/image/github/theseifdev/exe2app" alt="Contributors" />
+<a href="https://github.com/TheSeifDev/exe2app/graphs/contributors">
+  <img src="https://contrib.rocks/image/github/TheSeifDev/exe2app" alt="Contributors" />
 </a>
 
 [Made with contrib.rocks](https://contrib.rocks)
@@ -493,15 +495,15 @@ Thanks to all contributors who have helped shape this project.
 If exe2app proves useful, consider supporting its development:
 
 - **Star the repository** — Helps others discover the project
-- **Report bugs** — Improves quality through [issue reports](https://github.com/theseifdev/exe2app/issues)
-- **Suggest features** — Share ideas in [Discussions](https://github.com/theseifdev/exe2app/discussions)
+- **Report bugs** — Improves quality through [issue reports](https://github.com/TheSeifDev/exe2app/issues)
+- **Suggest features** — Share ideas in [Discussions](https://github.com/TheSeifDev/exe2app/discussions)
 - **Contribute recipes** — Extends support for Windows applications
 - **Sponsor development** — Support ongoing work via [GitHub Sponsors](https://github.com/sponsors/TheSeifDev)
 - **Share knowledge** — Inform colleagues about exe2app
 
 ## License
 
-MIT © 2024 exe2app contributors
+MIT © 2026 exe2app contributors
 
 See [LICENSE](LICENSE) for details.
 
@@ -515,8 +517,8 @@ See [LICENSE](LICENSE) for details.
 
 ## Contact & Community
 
-- **Discussions:** [GitHub Discussions](https://github.com/theseifdev/exe2app/discussions) — Questions, ideas, and showcases
-- **Issues:** [GitHub Issues](https://github.com/theseifdev/exe2app/issues) — Bug reports and feature requests
+- **Discussions:** [GitHub Discussions](https://github.com/TheSeifDev/exe2app/discussions) — Questions, ideas, and showcases
+- **Issues:** [GitHub Issues](https://github.com/TheSeifDev/exe2app/issues) — Bug reports and feature requests
 - **FAQ:** [FAQ.md](FAQ.md) — Frequently asked questions
 - **Troubleshooting:** [TROUBLESHOOTING.md](TROUBLESHOOTING.md) — Common issues and solutions
 - **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md) — Contribution guidelines
@@ -538,9 +540,9 @@ See [LICENSE](LICENSE) for details.
 
 **Built for Linux users who need Windows applications.**
 
-[Star this repository](https://github.com/theseifdev/exe2app) if you find it useful.
+[Star this repository](https://github.com/TheSeifDev/exe2app) if you find it useful.
 
-[Get Started](#installation) · [Join Discussions](https://github.com/theseifdev/exe2app/discussions) · [Report Issue](https://github.com/theseifdev/exe2app/issues) · [Sponsor](https://github.com/sponsors/TheSeifDev)
+[Get Started](#installation) · [Join Discussions](https://github.com/TheSeifDev/exe2app/discussions) · [Report Issue](https://github.com/TheSeifDev/exe2app/issues) · [Sponsor](https://github.com/sponsors/TheSeifDev)
 
 ---
 

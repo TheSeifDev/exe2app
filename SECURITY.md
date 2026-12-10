@@ -18,7 +18,7 @@ We take security seriously. If you discover a security vulnerability in exe2app,
 
 Instead, please report via one of these methods:
 
-1. **Email**: Send details to [security@theseifdev.com](mailto:security@theseifdev.com)
+1. **Email**: Send details to [security@TheSeifDev.com](mailto:security@TheSeifDev.com)
 2. **GitHub Security Advisory**: Use the [private vulnerability reporting](https://github.com/TheSeifDev/exe2app/security/advisories/new) feature
 
 ### What to Include
