@@ -50,7 +50,7 @@ nfpms:
     file_name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
     vendor: TheSeifDev
     homepage: https://github.com/TheSeifDev/exe2app
-    maintainer: TheSeifDev <github@theseifdev.com>
+    maintainer: TheSeifDev <github@TheSeifDev.com>
     description: Run Windows apps on Linux - one command, zero config
     license: MIT
     formats:
