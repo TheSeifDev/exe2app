@@ -35,6 +35,8 @@ Use `github.com/spf13/cobra` for command routing and `github.com/charmbracelet/l
 ```bash
 exe2app inspect <path/to/app.exe> [flags]
 exe2app convert <path/to/app.exe> [flags]
+exe2app install <path/to/setup_or_app.exe> [flags]
+exe2app run <name_or_exe> [flags]
 exe2app recipes list [flags]
 exe2app version
 
@@ -64,6 +66,49 @@ Executes the full pipeline:
 * `--dry-run`: Print planned steps, recipe matches, and shell commands without executing mutations
 * `--verbose`: Print underlying command stdout/stderr
 
+#### `exe2app install <exe>`
+
+Smart installer handling with automatic binary discovery:
+
+1. Checks system capabilities (Vulkan support, GPU info)
+2. Inspects PE file and resolves recipes
+3. Smart DXVK handling: disables DXVK if Vulkan unavailable (falls back to WineD3D)
+4. Provisions Wine prefix and installs dependencies via winetricks
+5. Snapshots existing `.exe` files in prefix before running installer
+6. Runs the installer/application
+7. Scans for newly installed/updated `.exe` files (filters out uninstallers)
+8. Identifies primary installed executable using heuristics (name match, size, location)
+9. Creates launcher pointing to installed binary (not installer)
+
+* `--name <string>`: Custom app name
+* `--prefix-dir <path>`: Override prefix directory
+* `--recipes-dir <path>`: Override recipes directory
+* `--verbose`: Print underlying command output
+
+**Smart Installer Detection:**
+- Snapshots `drive_c/Program Files`, `drive_c/Program Files (x86)`, `drive_c/users/*/AppData` before running
+- After execution, discovers newly created/updated `.exe` files
+- Filters out uninstallers (`unins*.exe`, `uninstall*.exe`)
+- Selects primary executable based on: name match, file size, Program Files preference
+
+#### `exe2app run <name_or_exe>`
+
+Quick-run a Windows application:
+
+- If argument is a path to `.exe`: runs it directly with Wine
+- If argument is an app name: finds installed app in prefix and launches it
+- Searches `Program Files` for executables matching the app name
+- Provides helpful error messages if app not found
+
+* `--verbose`: Print underlying command output
+
+**Examples:**
+```bash
+exe2app run /path/to/app.exe          # Run .exe directly
+exe2app run MyApp                     # Launch installed app by name
+exe2app run capcut                    # Quick-launch CapCut
+```
+
 ---
 
 ## 4. Architecture & Project Layout
@@ -86,7 +131,11 @@ exe2app/
 │   │   └── loader_test.go         # Matching precedence & glob/DLL rule tests
 │   ├── wine/
 │   │   ├── runner.go              # Command execution wrapper, WINEARCH, WINEPREFIX env helpers
-│   │   └── prefix.go              # Prefix creation, winetricks runner, registry/DLL overrides
+│   │   ├── prefix.go              # Prefix creation, winetricks runner, registry/DLL overrides
+│   │   ├── discover.go            # Installer detection & binary discovery
+│   │   ├── discover_test.go       # Tests for binary snapshot & discovery
+│   │   ├── system_check.go        # Hardware & Vulkan capability detection
+│   │   └── system_check_test.go   # Tests for system capability detection
 │   ├── icon/
 │   │   └── extractor.go           # Icon extraction via wrestool/icotool + fallback PNG generator
 │   ├── bundle/

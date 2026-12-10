@@ -72,10 +72,10 @@ func (l *Loader) Recipes() []Recipe {
 
 // MatchInput holds the PE inspection data used for recipe matching.
 type MatchInput struct {
-	ExeName    string
-	DLLs       []string
-	IsDotNet   bool
-	Arch       string
+	ExeName  string
+	DLLs     []string
+	IsDotNet bool
+	Arch     string
 }
 
 // Match returns an ExecutionPlan for the given input by matching all loaded recipes.

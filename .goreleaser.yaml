@@ -1,0 +1,131 @@
+# exe2app GoReleaser configuration
+# Documentation: https://goreleaser.com
+
+version: 2
+
+before:
+  hooks:
+    - go mod tidy
+    - go generate ./...
+
+builds:
+  - id: exe2app
+    binary: exe2app
+    main: ./cmd/exe2app
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w
+      - -X main.version={{.Version}}
+    flags:
+      - -trimpath
+
+archives:
+  - id: binary
+    format: binary
+    name_template: "{{ .ProjectName }}-{{ .Os }}-{{ .Arch }}"
+    files:
+      - README.md
+      - LICENSE
+      - install.sh
+
+  - id: tarball
+    format: tar.gz
+    name_template: "{{ .ProjectName }}-{{ .Version }}-{{ .Os }}-{{ .Arch }}"
+    files:
+      - README.md
+      - LICENSE
+      - install.sh
+      - recipes/*.yaml
+
+# Debian packages
+nfpms:
+  - id: exe2app
+    package_name: exe2app
+    file_name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    vendor: TheSeifDev
+    homepage: https://github.com/TheSeifDev/exe2app
+    maintainer: TheSeifDev <github@theseifdev.com>
+    description: Run Windows apps on Linux - one command, zero config
+    license: MIT
+    formats:
+      - deb
+    dependencies:
+      - wine
+    recommends:
+      - winetricks
+      - icoutils
+    contents:
+      - src: ./recipes/*.yaml
+        dst: /usr/share/exe2app/recipes
+        type: config
+    overrides:
+      deb:
+        dependencies:
+          - wine
+
+checksum:
+  name_template: 'checksums.txt'
+  algorithm: sha256
+
+changelog:
+  sort: asc
+  use: github
+  filters:
+    exclude:
+      - '^docs:'
+      - '^test:'
+      - '^ci:'
+      - '^chore:'
+      - Merge pull request
+      - Merge branch
+  groups:
+    - title: Features
+      regexp: '^.*?feat(\([[:word:]]+\))??!?:.+$'
+      order: 0
+    - title: Bug Fixes
+      regexp: '^.*?fix(\([[:word:]]+\))??!?:.+$'
+      order: 1
+    - title: Other
+      order: 999
+
+release:
+  github:
+    owner: TheSeifDev
+    name: exe2app
+  draft: false
+  prerelease: auto
+  name_template: "v{{.Version}}"
+  mode: replace
+  header: |
+    ## exe2app v{{.Version}}
+
+    Run Windows apps on Linux with zero config.
+
+    ### Installation
+
+    **Quick install (recommended):**
+    ```bash
+    curl -fsSL https://raw.githubusercontent.com/TheSeifDev/exe2app/main/install.sh | sudo bash
+    ```
+
+    **Or download manually:**
+    - Linux amd64: `exe2app-linux-amd64`
+    - Linux arm64: `exe2app-linux-arm64`
+    - Debian package: `exe2app_{{.Version}}_linux_*.deb`
+
+    ### What's New
+
+  footer: |
+    **Full Changelog**: https://github.com/TheSeifDev/exe2app/compare/v{{.PreviousTag}}...v{{.Version}}
+
+    ---
+    Need help? [Open an issue](https://github.com/TheSeifDev/exe2app/issues) or [join the discussion](https://github.com/TheSeifDev/exe2app/discussions).
+
+snapshots:
+  - name_template: "{{ incpatch .Version }}-next"

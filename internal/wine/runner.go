@@ -47,10 +47,10 @@ func (r *ExecRunner) RunWithEnv(env []string, cmd string, args ...string) error 
 
 // HostTools holds paths to required external tools.
 type HostTools struct {
-	Wine        string
-	Winetricks  string
-	Wrestool    string
-	Icotool     string
+	Wine         string
+	Winetricks   string
+	Wrestool     string
+	Icotool      string
 	Appimagetool string
 }
 

@@ -5,19 +5,19 @@ import "fmt"
 
 // Recipe represents a single YAML recipe file.
 type Recipe struct {
-	Name        string   `yaml:"name"`
-	Description string   `yaml:"description"`
-	Priority    int      `yaml:"priority"`
-	Match       Match    `yaml:"match"`
-	Actions     Actions  `yaml:"actions"`
+	Name        string  `yaml:"name"`
+	Description string  `yaml:"description"`
+	Priority    int     `yaml:"priority"`
+	Match       Match   `yaml:"match"`
+	Actions     Actions `yaml:"actions"`
 }
 
 // Match defines the conditions under which a recipe is triggered.
 type Match struct {
-	ExeNames      []string `yaml:"exe_names"`
-	DLLs          []string `yaml:"dlls"`
-	RequiresDotNet *bool   `yaml:"requires_dotnet"`
-	Arch          string   `yaml:"arch"`
+	ExeNames       []string `yaml:"exe_names"`
+	DLLs           []string `yaml:"dlls"`
+	RequiresDotNet *bool    `yaml:"requires_dotnet"`
+	Arch           string   `yaml:"arch"`
 }
 
 // Actions defines the remediation steps a recipe prescribes.

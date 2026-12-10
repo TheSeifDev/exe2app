@@ -79,34 +79,64 @@ $ exe2app convert GameSetup.exe --name "Epic Game"
 
 ## 🚀 Installation
 
-### Option 1: Download Release (Recommended)
+### One-Line Install (Recommended)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/TheSeifDev/exe2app/main/install.sh | sudo bash
+```
+
+This script automatically:
+- Detects your architecture (amd64/arm64)
+- Downloads the latest release
+- Installs Wine, winetricks, and icoutils if missing
+- Sets up exe2app in `/usr/local/bin`
+
+### Alternative Installation Methods
+
+<details>
+<summary><b>Download Release Binary</b></summary>
 
 ```bash
 # Linux amd64
-curl -LO https://github.com/theseifdev/exe2app/releases/latest/download/exe2app-*-linux-amd64
-chmod +x exe2app-*-linux-amd64
-sudo mv exe2app-*-linux-amd64 /usr/local/bin/exe2app
+curl -LO https://github.com/TheSeifDev/exe2app/releases/latest/download/exe2app-linux-amd64
+chmod +x exe2app-linux-amd64
+sudo mv exe2app-linux-amd64 /usr/local/bin/exe2app
 
 # Linux arm64
-curl -LO https://github.com/theseifdev/exe2app/releases/latest/download/exe2app-*-linux-arm64
-chmod +x exe2app-*-linux-arm64
-sudo mv exe2app-*-linux-arm64 /usr/local/bin/exe2app
+curl -LO https://github.com/TheSeifDev/exe2app/releases/latest/download/exe2app-linux-arm64
+chmod +x exe2app-linux-arm64
+sudo mv exe2app-linux-arm64 /usr/local/bin/exe2app
 ```
+</details>
 
-### Option 2: Go Install
+<details>
+<summary><b>Debian/Ubuntu Package</b></summary>
 
 ```bash
-go install github.com/theseifdev/exe2app/cmd/exe2app@latest
+# Download .deb package from releases
+curl -LO https://github.com/TheSeifDev/exe2app/releases/latest/download/exe2app_*_linux_amd64.deb
+sudo dpkg -i exe2app_*_linux_amd64.deb
 ```
+</details>
 
-### Option 3: Build from Source
+<details>
+<summary><b>Go Install</b></summary>
 
 ```bash
-git clone https://github.com/theseifdev/exe2app.git
+go install github.com/TheSeifDev/exe2app/cmd/exe2app@latest
+```
+</details>
+
+<details>
+<summary><b>Build from Source</b></summary>
+
+```bash
+git clone https://github.com/TheSeifDev/exe2app.git
 cd exe2app
 go build -o exe2app ./cmd/exe2app
 sudo mv exe2app /usr/local/bin/
 ```
+</details>
 
 ### System Dependencies
 
@@ -162,6 +192,99 @@ exe2app convert MyApp.exe --dry-run
 # Verbose output (show underlying commands)
 exe2app convert MyApp.exe --verbose
 ```
+
+### Install Windows Applications (Smart Installer Handling)
+
+The `install` command intelligently handles Windows installers:
+
+```bash
+# Install an application (handles installers automatically)
+exe2app install Setup.exe
+
+# Custom app name
+exe2app install Setup.exe --name "My Application"
+
+# Verbose output
+exe2app install Setup.exe --verbose
+```
+
+**What happens:**
+1. Checks system capabilities (Vulkan support for DXVK)
+2. Inspects the .exe and resolves dependencies
+3. Smart DXVK handling: uses DXVK if Vulkan available, falls back to WineD3D otherwise
+4. Creates isolated Wine prefix and installs dependencies
+5. Snapshots existing files before running installer
+6. Runs the installer (you complete the installation in the Wine window)
+7. Automatically detects newly installed executables
+8. Creates launcher pointing to the installed app (not the installer)
+
+**Example workflow:**
+```bash
+$ exe2app install CapCutSetup.exe --name "CapCut"
+
+Step 1: Checking system capabilities
+   ✓ Vulkan detected (1.3.0)
+
+Step 2: Inspecting PE file
+   Architecture: amd64
+   Subsystem: GUI
+
+Step 3: Resolving recipes
+   Matched recipes: vcrun2022, d3d11-dxvk
+
+Step 4: Checking host tools
+   ✓ Wine found: /usr/bin/wine
+   ✓ Winetricks found: /usr/bin/winetricks
+
+Step 5: Provisioning Wine prefix
+   Prefix: ~/.local/share/exe2app/prefixes/capcut
+   ✓ Prefix initialized
+
+Step 6: Snapshotting existing binaries
+   Found 0 existing executables
+
+Step 7: Installing dependencies
+   Running winetricks: vcrun2022, dxvk
+   ✓ Dependencies installed
+
+Step 8: Running application
+   Launching installer/application...
+   Complete the installation in the Wine window that appears.
+
+Step 9: Discovering installed binaries
+   Found 15 newly installed executables
+   Primary executable: ~/.local/share/exe2app/prefixes/capcut/drive_c/Program Files/CapCut/CapCut.exe
+
+Step 10: Extracting icon
+   ✓ Icon: ~/.local/share/exe2app/prefixes/capcut/icons/capcut.png (extracted)
+
+Step 11: Generating launcher
+   ✓ Launcher: ~/.local/bin/capcut
+   ✓ Desktop: ~/.local/share/applications/exe2app-capcut.desktop
+
+Installation complete!
+CapCut is ready to launch.
+Run 'capcut' to start the application.
+```
+
+### Quick-Run Applications
+
+```bash
+# Run a .exe directly
+exe2app run /path/to/app.exe
+
+# Launch an installed app by name
+exe2app run CapCut
+
+# Quick-launch games or apps
+exe2app run mygame
+```
+
+The `run` command:
+- Runs `.exe` files directly if given a path
+- Finds and launches installed apps by name
+- Searches `Program Files` for matching executables
+- Provides helpful suggestions if app not found
 
 ### Create Portable AppImage
 

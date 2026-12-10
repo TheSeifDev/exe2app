@@ -208,9 +208,9 @@ func TestCopyDir(t *testing.T) {
 
 func TestBuildAppImage_MissingTool(t *testing.T) {
 	_, err := BuildAppImage(AppImageConfig{
-		Name:           "test",
-		Slug:           "test",
-		AppImageTool:   "",
+		Name:         "test",
+		Slug:         "test",
+		AppImageTool: "",
 	})
 	if err == nil {
 		t.Error("expected error when appimagetool is missing")

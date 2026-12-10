@@ -13,6 +13,8 @@ type MockRunner struct {
 	Commands []MockCommand
 	// ErrFunc can be set to return errors for specific commands.
 	ErrFunc func(cmd string, args []string) error
+	// OutputFunc can be set to return custom output for specific commands.
+	OutputFunc func(cmd string, args ...string) ([]byte, error)
 }
 
 // MockCommand records a single command invocation.
@@ -32,6 +34,9 @@ func (m *MockRunner) Run(cmd string, args ...string) error {
 
 func (m *MockRunner) Output(cmd string, args ...string) ([]byte, error) {
 	m.Commands = append(m.Commands, MockCommand{Cmd: cmd, Args: args})
+	if m.OutputFunc != nil {
+		return m.OutputFunc(cmd, args...)
+	}
 	if m.ErrFunc != nil {
 		return nil, m.ErrFunc(cmd, args)
 	}

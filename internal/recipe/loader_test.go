@@ -83,7 +83,7 @@ func TestMatch_DLLMatch(t *testing.T) {
 	recipes := []Recipe{
 		{
 			Name: "vcrun", Priority: 50,
-			Match:  Match{DLLs: []string{"vcruntime140.dll"}},
+			Match:   Match{DLLs: []string{"vcruntime140.dll"}},
 			Actions: Actions{Winetricks: []string{"vcrun2022"}},
 		},
 	}
@@ -105,7 +105,7 @@ func TestMatch_DLLCaseInsensitive(t *testing.T) {
 	recipes := []Recipe{
 		{
 			Name: "vcrun", Priority: 50,
-			Match:  Match{DLLs: []string{"VCRUNTIME140.dll"}},
+			Match:   Match{DLLs: []string{"VCRUNTIME140.dll"}},
 			Actions: Actions{Winetricks: []string{"vcrun2022"}},
 		},
 	}
@@ -121,7 +121,7 @@ func TestMatch_ExeNameGlob(t *testing.T) {
 	recipes := []Recipe{
 		{
 			Name: "setup-helper", Priority: 10,
-			Match:  Match{ExeNames: []string{"Setup*.exe"}},
+			Match:   Match{ExeNames: []string{"Setup*.exe"}},
 			Actions: Actions{PostInstallArgs: []string{"/silent"}},
 		},
 	}
@@ -142,7 +142,7 @@ func TestMatch_ExeNameCaseInsensitive(t *testing.T) {
 	recipes := []Recipe{
 		{
 			Name: "myapp", Priority: 10,
-			Match:  Match{ExeNames: []string{"MyApp.exe"}},
+			Match:   Match{ExeNames: []string{"MyApp.exe"}},
 			Actions: Actions{},
 		},
 	}
@@ -158,7 +158,7 @@ func TestMatch_RequiresDotNet(t *testing.T) {
 	recipes := []Recipe{
 		{
 			Name: "dotnet", Priority: 40,
-			Match:  Match{RequiresDotNet: boolPtr(true)},
+			Match:   Match{RequiresDotNet: boolPtr(true)},
 			Actions: Actions{Winetricks: []string{"dotnet48"}},
 		},
 	}
@@ -179,7 +179,7 @@ func TestMatch_Arch(t *testing.T) {
 	recipes := []Recipe{
 		{
 			Name: "amd64-only", Priority: 10,
-			Match:  Match{Arch: "amd64", DLLs: []string{"foo.dll"}},
+			Match:   Match{Arch: "amd64", DLLs: []string{"foo.dll"}},
 			Actions: Actions{},
 		},
 	}
@@ -376,7 +376,7 @@ func TestMatch_RequiresDotNet_NilDoesNotCare(t *testing.T) {
 	recipes := []Recipe{
 		{
 			Name: "any", Priority: 10,
-			Match:  Match{DLLs: []string{"foo.dll"}, RequiresDotNet: nil},
+			Match:   Match{DLLs: []string{"foo.dll"}, RequiresDotNet: nil},
 			Actions: Actions{},
 		},
 	}
