@@ -29,11 +29,20 @@ type Prefix struct {
 
 // DefaultBaseDir returns the default prefix base directory.
 func DefaultBaseDir() (string, error) {
-	home, err := os.UserHomeDir()
-	if err != nil {
-		return "", fmt.Errorf("wine: cannot determine home directory: %w", err)
+	home := getHomeDir()
+	if home == "" {
+		return "", fmt.Errorf("wine: cannot determine home directory")
 	}
 	return filepath.Join(home, ".local", "share", "exe2app", "prefixes"), nil
+}
+
+// getHomeDir returns the user's home directory, preferring HOME env var for testability.
+func getHomeDir() string {
+	if home := os.Getenv("HOME"); home != "" {
+		return home
+	}
+	home, _ := os.UserHomeDir()
+	return home
 }
 
 // NewPrefix creates or locates an isolated Wine prefix.
