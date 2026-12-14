@@ -301,6 +301,7 @@ func convertCmd() *cobra.Command {
 					WineArch:     wineArch,
 					DLLOverrides: plan.DLLOverrides,
 					Env:          plan.Env,
+					Terminal:     bundle.ShouldUseTerminal(absExePath, string(info.Subsystem)),
 				})
 				if err != nil {
 					printer.Error(fmt.Sprintf("Desktop entry generation failed: %v", err))
@@ -337,6 +338,7 @@ func convertCmd() *cobra.Command {
 					WineArch:     wineArch,
 					DLLOverrides: plan.DLLOverrides,
 					Env:          plan.Env,
+					Terminal:     bundle.ShouldUseTerminal(absExePath, string(info.Subsystem)),
 				})
 				if err != nil {
 					printer.Error(fmt.Sprintf("Desktop entry generation failed: %v", err))
@@ -610,6 +612,12 @@ the installed application, then create a launcher for the installed binary.`,
 
 			// Step 11: Generate launcher
 			printer.Title("Step 11: Generating launcher")
+			targetSubsystem := string(info.Subsystem)
+			if targetExe != exePath {
+				if targetInfo, inspectErr := pe.InspectFile(targetExe); inspectErr == nil {
+					targetSubsystem = string(targetInfo.Subsystem)
+				}
+			}
 			result, err := bundle.GenerateDesktop(bundle.DesktopConfig{
 				Name:         appName,
 				Slug:         slug,
@@ -619,6 +627,7 @@ the installed application, then create a launcher for the installed binary.`,
 				WineArch:     wineArch,
 				DLLOverrides: plan.DLLOverrides,
 				Env:          plan.Env,
+				Terminal:     bundle.ShouldUseTerminal(targetExe, targetSubsystem),
 			})
 			if err != nil {
 				printer.Error(fmt.Sprintf("Launcher generation failed: %v", err))

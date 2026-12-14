@@ -66,12 +66,13 @@ jobs:
 
       - name: Build binary
         env:
+          CGO_ENABLED: 0
           GOOS: ${{ matrix.goos }}
           GOARCH: ${{ matrix.goarch }}
         run: |
           VERSION=${GITHUB_REF_NAME#v}
-          OUTPUT=exe2app-${VERSION}-${{ matrix.goos }}-${{ matrix.goarch }}
-          go build -ldflags="-s -w -X main.version=${VERSION}" -o ${OUTPUT} ./cmd/exe2app
+          OUTPUT=exe2app-${{ matrix.goos }}-${{ matrix.goarch }}
+          go build -trimpath -ldflags="-s -w -X main.version=${VERSION}" -o ${OUTPUT} ./cmd/exe2app
           chmod +x ${OUTPUT}
           sha256sum ${OUTPUT} > ${OUTPUT}.sha256
 

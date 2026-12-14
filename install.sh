@@ -125,27 +125,67 @@ install_dependencies() {
     fi
 }
 
-# Download and install exe2app
-install_exe2app() {
-    local arch=$(detect_arch)
-    local latest_url="https://github.com/$REPO/releases/latest/download/exe2app-linux-${arch}"
-
-    info "Downloading exe2app for Linux $arch..."
-
-    # Download binary
-    if ! curl -fsSL "$latest_url" -o "/tmp/$BINARY_NAME"; then
-        error "Failed to download exe2app"
-        error "URL: $latest_url"
+# Build and install exe2app from source when prebuilt release is unavailable
+build_from_source() {
+    if ! command -v go &> /dev/null; then
+        error "Cannot fall back to building from source: 'go' is not installed."
+        echo "Please install Go 1.22+ (https://go.dev/dl/) and Git, or download a release binary from:"
+        echo "  https://github.com/$REPO/releases"
         exit 1
     fi
 
-    # Make executable
-    chmod +x "/tmp/$BINARY_NAME"
+    if ! command -v git &> /dev/null; then
+        error "Cannot fall back to building from source: 'git' is not installed."
+        echo "Please install git and re-run this script, or build manually:"
+        echo "  git clone https://github.com/$REPO.git && cd exe2app && go build -o exe2app ./cmd/exe2app && sudo mv exe2app $INSTALL_DIR/$BINARY_NAME"
+        exit 1
+    fi
 
-    # Install to /usr/local/bin
-    mv "/tmp/$BINARY_NAME" "$INSTALL_DIR/$BINARY_NAME"
+    local tmp_dir
+    tmp_dir=$(mktemp -d)
+    trap 'rm -rf "$tmp_dir"' EXIT
 
-    info "Installed to $INSTALL_DIR/$BINARY_NAME"
+    info "Cloning https://github.com/$REPO.git..."
+    if ! git clone --depth 1 "https://github.com/$REPO.git" "$tmp_dir/exe2app"; then
+        error "Failed to clone repository from https://github.com/$REPO.git"
+        exit 1
+    fi
+
+    info "Building exe2app from source..."
+    if ! (cd "$tmp_dir/exe2app" && CGO_ENABLED=0 go build -trimpath -o "$tmp_dir/$BINARY_NAME" ./cmd/exe2app); then
+        error "Failed to build exe2app from source."
+        exit 1
+    fi
+
+    chmod 0755 "$tmp_dir/$BINARY_NAME"
+    mv "$tmp_dir/$BINARY_NAME" "$INSTALL_DIR/$BINARY_NAME"
+    trap - EXIT
+    rm -rf "$tmp_dir"
+
+    info "Built from source and installed to $INSTALL_DIR/$BINARY_NAME"
+}
+
+# Download and install exe2app
+install_exe2app() {
+    local arch=$(detect_arch)
+    local asset_name="exe2app-linux-${arch}"
+    local latest_url="https://github.com/$REPO/releases/latest/download/${asset_name}"
+    local tmp_bin
+    tmp_bin=$(mktemp)
+
+    info "Downloading $asset_name..."
+
+    # Download binary; fall back gracefully to building from source on failure (e.g. HTTP 404)
+    if curl -fsSL "$latest_url" -o "$tmp_bin"; then
+        chmod 0755 "$tmp_bin"
+        mv "$tmp_bin" "$INSTALL_DIR/$BINARY_NAME"
+        info "Installed to $INSTALL_DIR/$BINARY_NAME"
+    else
+        rm -f "$tmp_bin"
+        warn "Prebuilt release binary could not be downloaded ($latest_url)."
+        warn "No matching release asset was found (HTTP 404 or network error). Falling back to building from source..."
+        build_from_source
+    fi
 }
 
 # Verify installation
